@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5FA">
+<title>Commish — Know Your Number</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%2300D4FF"/><stop offset=".5" stop-color="%237A3BFF"/><stop offset="1" stop-color="%23FF3D9A"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><text x="32" y="45" font-family="Arial,Helvetica,sans-serif" font-size="38" font-weight="bold" text-anchor="middle" fill="white">$</text></svg>'>
+<style>
+/* ============ TOKENS — 2026 aurora / liquid glass ============ */
+:root{
+  --bg:#F4F5FA;
+  --card:rgba(255,255,255,.72);
+  --card-solid:#FFFFFF;
+  --ink:#101018;
+  --ink-2:#4E4E5C;
+  --ink-3:#8A8A99;
+  --line:rgba(16,16,24,.09);
+  --edge:rgba(255,255,255,.95);
+  --cyan:#00D4FF; --blue:#3D6BFF; --violet:#7A3BFF; --magenta:#C438FF; --pink:#FF3D9A; --amber:#FF7A3D;
+  --green:#0E9F5B;
+  --grad:linear-gradient(115deg,#00D4FF 0%,#3D6BFF 24%,#7A3BFF 48%,#C438FF 68%,#FF3D9A 86%,#FF7A3D 100%);
+  --accent-text:#4F3DF5;
+  --accent-soft:rgba(122,59,255,.10);
+  --warn:#C77700; --warn-soft:#FFF3E0;
+  --danger:#E4304F; --danger-soft:#FFE5EA;
+  --glass:rgba(255,255,255,.66);
+  --glow:0 14px 44px rgba(122,59,255,.30), 0 4px 16px rgba(0,212,255,.18);
+  --shadow:0 1px 2px rgba(16,16,24,.04), 0 12px 34px rgba(60,60,120,.10);
+  --radius:19px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#07070E;
+    --card:rgba(24,24,38,.62);
+    --card-solid:#171724;
+    --ink:#F3F3FA;
+    --ink-2:#B4B4C4;
+    --ink-3:#787888;
+    --line:rgba(255,255,255,.09);
+    --edge:rgba(255,255,255,.14);
+    --green:#3DDC84;
+    --accent-text:#9D8CFF;
+    --accent-soft:rgba(122,59,255,.20);
+    --warn:#FFB340; --warn-soft:#332711;
+    --danger:#FF6482; --danger-soft:#3A1721;
+    --glass:rgba(14,14,24,.66);
+    --glow:0 14px 48px rgba(122,59,255,.42), 0 4px 18px rgba(0,212,255,.22);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F4F5FA; --card:rgba(255,255,255,.72); --card-solid:#FFFFFF;
+  --ink:#101018; --ink-2:#4E4E5C; --ink-3:#8A8A99;
+  --line:rgba(16,16,24,.09); --edge:rgba(255,255,255,.95);
+  --green:#0E9F5B; --accent-text:#4F3DF5; --accent-soft:rgba(122,59,255,.10);
+  --warn:#C77700; --warn-soft:#FFF3E0; --danger:#E4304F; --danger-soft:#FFE5EA;
+  --glass:rgba(255,255,255,.66);
+  --glow:0 14px 44px rgba(122,59,255,.30), 0 4px 16px rgba(0,212,255,.18);
+  --shadow:0 1px 2px rgba(16,16,24,.04), 0 12px 34px rgba(60,60,120,.10);
+}
+:root[data-theme="dark"]{
+  --bg:#07070E; --card:rgba(24,24,38,.62); --card-solid:#171724;
+  --ink:#F3F3FA; --ink-2:#B4B4C4; --ink-3:#787888;
+  --line:rgba(255,255,255,.09); --edge:rgba(255,255,255,.14);
+  --green:#3DDC84; --accent-text:#9D8CFF; --accent-soft:rgba(122,59,255,.20);
+  --warn:#FFB340; --warn-soft:#332711; --danger:#FF6482; --danger-soft:#3A1721;
+  --glass:rgba(14,14,24,.66);
+  --glow:0 14px 48px rgba(122,59,255,.42), 0 4px 18px rgba(0,212,255,.22);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px rgba(0,0,0,.45);
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+  font-size:17px;
+  line-height:1.45;
+  min-height:100dvh;
+  overflow-x:hidden;
+}
+/* drifting aurora blobs */
+body::before, body::after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;
+  filter:blur(70px);opacity:.55;
+}
+body::before{
+  width:60vmax;height:60vmax;top:-28vmax;left:-18vmax;
+  background:radial-gradient(circle at 35% 35%, rgba(0,212,255,.35), rgba(61,107,255,.22) 45%, transparent 70%);
+  animation:driftA 26s ease-in-out infinite alternate;
+}
+body::after{
+  width:55vmax;height:55vmax;bottom:-26vmax;right:-16vmax;
+  background:radial-gradient(circle at 60% 60%, rgba(255,61,154,.30), rgba(122,59,255,.22) 45%, transparent 70%);
+  animation:driftB 32s ease-in-out infinite alternate;
+}
+@keyframes driftA{from{transform:translate(0,0) scale(1)}to{transform:translate(9vmax,7vmax) scale(1.15)}}
+@keyframes driftB{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-8vmax,-6vmax) scale(.95)}}
+
+.money, .big-num{
+  font-family:ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ============ SHELL ============ */
+.app{max-width:520px;margin:0 auto;padding:0 16px 112px}
+header.top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 2px 12px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;border-radius:11px;box-shadow:0 6px 20px rgba(122,59,255,.45);flex:0 0 auto}
+.brand .wordmark{line-height:1.1}
+.brand h1{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.brand h1 .dot{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .tag{font-size:12px;font-weight:650;color:var(--ink-3);letter-spacing:.02em}
+.gear{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--edge);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:var(--shadow);font-size:20px;
+}
+.screen{display:none}
+.screen.active{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2.section{
+  font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--ink-3);margin:22px 4px 8px;text-wrap:balance;
+}
+
+/* ============ CARDS & INPUTS — liquid glass ============ */
+.card{
+  background:var(--card);border-radius:var(--radius);
+  border:1px solid var(--edge);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  padding:18px;margin-bottom:14px;
+}
+.q{font-size:19px;font-weight:750;margin-bottom:10px;text-wrap:balance}
+.q .step{
+  display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;
+  background:var(--grad);color:#fff;font-size:14px;font-weight:800;
+  margin-right:8px;vertical-align:-4px;box-shadow:0 3px 10px rgba(122,59,255,.4);
+}
+.hint{font-size:14px;color:var(--ink-2);margin-top:8px}
+.money-wrap{
+  display:flex;align-items:center;gap:6px;
+  background:var(--bg);border:2px solid var(--line);border-radius:16px;
+  padding:8px 14px;transition:border-color .18s, box-shadow .25s, transform .18s;
+}
+.money-wrap:focus-within{
+  border-color:var(--violet);
+  box-shadow:0 0 0 4px rgba(122,59,255,.16), 0 0 24px rgba(0,212,255,.25);
+  transform:scale(1.012);
+}
+.money-wrap .sym{font-size:28px;font-weight:700;color:var(--ink-3)}
+.money-wrap input{
+  flex:1;min-width:0;border:none;background:transparent;
+  font-size:34px;font-weight:800;letter-spacing:-.01em;
+  font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.money-wrap input:focus{outline:none}
+.money-wrap input::placeholder{color:var(--ink-3);font-weight:600}
+
+.paybtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.paybtn{
+  padding:14px 10px;border-radius:16px;border:2px solid var(--line);
+  background:var(--bg);font-size:17px;font-weight:700;text-align:center;
+  transition:border-color .15s, background .15s, transform .12s, box-shadow .2s;
+}
+.paybtn:active{transform:scale(.95)}
+.paybtn .sub{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3);margin-top:2px}
+.paybtn.on{
+  border-color:transparent;color:var(--ink);
+  background:linear-gradient(var(--card-solid),var(--card-solid)) padding-box, var(--grad) border-box;
+  box-shadow:0 4px 18px rgba(122,59,255,.25);
+}
+.paybtn.on .sub{color:var(--accent-text)}
+
+select.plan{
+  width:100%;margin-top:10px;padding:14px;border-radius:16px;
+  border:2px solid var(--violet);background:var(--bg);font-size:16px;font-weight:650;
+  -webkit-appearance:none;appearance:none;
+}
+
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.toggle-row .q{margin:0}
+.switch{position:relative;width:62px;height:36px;flex:0 0 auto}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;z-index:2}
+.switch .track{
+  position:absolute;inset:0;border-radius:99px;background:var(--line);transition:background .15s;
+}
+.switch .knob{
+  position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .18s cubic-bezier(.3,1.4,.6,1);
+}
+.switch input:checked ~ .track{background:var(--grad);box-shadow:0 0 16px rgba(122,59,255,.5)}
+.switch input:checked ~ .knob{left:30px}
+
+/* ============ RESULT — living aurora ============ */
+.result{
+  position:relative;overflow:hidden;
+  background:var(--grad);
+  background-size:260% 260%;
+  animation:aurora 9s ease-in-out infinite alternate;
+  color:#fff;border-radius:24px;padding:26px 20px;margin:18px 0 14px;
+  box-shadow:var(--glow);
+  text-align:center;
+}
+@keyframes aurora{
+  0%{background-position:0% 20%}
+  50%{background-position:60% 80%}
+  100%{background-position:100% 30%}
+}
+.result::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% -20%, rgba(255,255,255,.32), transparent 55%);
+}
+.result > *{position:relative;z-index:1}
+.result .label{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.92}
+.result .big-num{
+  font-size:clamp(46px, 14vw, 68px);font-weight:800;letter-spacing:-.02em;line-height:1.05;
+  margin:6px 0 4px;text-shadow:0 2px 18px rgba(0,0,0,.22);
+}
+.result .big-num.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.result .sub{font-size:15.5px;font-weight:650;opacity:.96}
+.result.muted{
+  background:var(--card);color:var(--ink-3);box-shadow:var(--shadow);
+  border:1px solid var(--edge);animation:none;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.result.muted::after{display:none}
+.result.muted .big-num{color:var(--ink-3);text-shadow:none}
+.flag{
+  display:inline-block;margin-top:10px;padding:6px 13px;border-radius:99px;
+  font-size:13.5px;font-weight:750;background:rgba(255,255,255,.24);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.result .breakdown{
+  margin-top:15px;border-top:1px solid rgba(255,255,255,.34);padding-top:12px;
+  display:grid;gap:5px;font-size:14.5px;text-align:left;
+}
+.result .breakdown div{display:flex;justify-content:space-between;gap:10px}
+.result .breakdown .money{font-weight:700}
+
+.warncard{
+  background:var(--warn-soft);border:1.5px solid var(--warn);color:var(--ink);
+  border-radius:16px;padding:12px 14px;font-size:15px;font-weight:600;margin-bottom:14px;
+}
+
+/* meter */
+.meter{margin:16px 4px 4px}
+.meter .bar{
+  position:relative;height:14px;border-radius:99px;overflow:hidden;
+  background:linear-gradient(90deg,#FF3D5F 0%,#FF7A3D 13%,#22C55E 30%,#00D4FF 55%,#3D6BFF 75%,#7A3BFF 92%,#C438FF 100%);
+  box-shadow:0 2px 14px rgba(122,59,255,.25);
+}
+.meter .pin{
+  position:absolute;top:-7px;width:5px;height:28px;background:var(--ink);border-radius:3px;
+  transform:translateX(-50%);box-shadow:0 0 0 2.5px var(--bg), 0 0 14px rgba(0,212,255,.8);
+  transition:left .4s cubic-bezier(.3,1.2,.5,1);
+}
+.meter .pinwrap{position:relative;height:0}
+.meter .ticks{
+  position:relative;display:block;height:20px;margin-top:6px;
+  font-size:11.5px;font-weight:700;color:var(--ink-3);
+}
+.meter .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.meter .youline{text-align:center;font-size:14px;font-weight:700;margin-top:8px;color:var(--ink-2)}
+
+.savebtn{
+  width:100%;padding:18px;border-radius:18px;
+  background:var(--grad);background-size:220% 220%;
+  animation:aurora 7s ease-in-out infinite alternate;
+  color:#fff;font-size:20px;font-weight:800;
+  box-shadow:var(--glow);
+  transition:transform .1s, filter .15s;
+}
+.savebtn:active{transform:scale(.97);filter:brightness(1.12)}
+.savebtn[disabled]{opacity:.45;cursor:default}
+.namewrap{margin:0 0 12px}
+.namewrap input{
+  width:100%;padding:14px;border-radius:16px;border:2px solid var(--line);
+  background:var(--card-solid);font-size:17px;
+}
+.saved-toast{
+  position:fixed;left:50%;bottom:114px;transform:translateX(-50%) translateY(6px);
+  background:var(--ink);color:var(--bg);padding:12px 24px;border-radius:99px;
+  font-weight:800;font-size:16px;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .25s, transform .25s;z-index:60;
+}
+.saved-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* confetti */
+.confetti{
+  position:fixed;top:-16px;width:10px;height:15px;border-radius:3px;z-index:70;
+  pointer-events:none;opacity:.95;
+  animation:fall 1.5s cubic-bezier(.25,.4,.6,1) forwards;
+}
+.confetti.emoji{background:none!important;font-size:20px;width:auto;height:auto}
+@keyframes fall{
+  to{transform:translate(var(--dx,0), 110vh) rotate(620deg);opacity:.85}
+}
+
+/* ============ DEALS ============ */
+.deal{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+  border:1px solid var(--edge);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:14px;margin-bottom:10px;
+}
+.deal .who{flex:1;min-width:0}
+.deal .who .nm{font-weight:750;font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deal .who .dt{font-size:13.5px;color:var(--ink-3);margin-top:1px}
+.deal .amt{text-align:right}
+.deal .amt .comm{font-weight:800;font-size:18px;color:var(--green)}
+.deal .amt .sale{font-size:13px;color:var(--ink-3)}
+.deal .del{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  color:var(--ink-3);font-size:17px;background:var(--bg);
+}
+.deal .del:hover{color:var(--danger);background:var(--danger-soft)}
+.month-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin:20px 4px 8px;
+}
+.month-head .m{font-size:15px;font-weight:800}
+.month-head .t{font-size:15px;font-weight:800;color:var(--green)}
+.empty{
+  text-align:center;color:var(--ink-3);padding:44px 20px;font-size:16px;
+}
+.empty .e{font-size:44px;display:block;margin-bottom:8px}
+.csvbtn{
+  width:100%;padding:14px;border-radius:16px;border:2px solid var(--line);
+  background:var(--card);font-weight:700;font-size:16px;margin-top:8px;color:var(--ink-2);
+}
+
+/* ============ STATS ============ */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  border:1px solid var(--edge);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  padding:16px 14px;
+}
+.tile.hero{
+  grid-column:1 / -1;background:var(--grad);background-size:260% 260%;
+  animation:aurora 10s ease-in-out infinite alternate;
+  color:#fff;border:none;box-shadow:var(--glow);position:relative;overflow:hidden;
+}
+.tile.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% -20%, rgba(255,255,255,.28), transparent 55%);
+}
+.tile.hero > *{position:relative;z-index:1}
+.tile .lbl{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3)}
+.tile.hero .lbl{color:rgba(255,255,255,.92)}
+.tile .val{
+  font-size:clamp(24px,7.4vw,32px);font-weight:800;letter-spacing:-.02em;margin-top:4px;
+  font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  width:fit-content;
+}
+.tile.hero .val{font-size:clamp(36px,11vw,46px);background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.18)}
+.tile .sub{font-size:13px;color:var(--ink-3);margin-top:2px;font-weight:600}
+.tile.hero .sub{color:rgba(255,255,255,.92)}
+.hist-row{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--card);border-radius:14px;box-shadow:var(--shadow);
+  border:1px solid var(--edge);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:13px 15px;margin-bottom:8px;font-weight:700;
+}
+.hist-row .n{color:var(--ink-2);font-size:14px;font-weight:600}
+.hist-row .v{font-variant-numeric:tabular-nums;color:var(--green)}
+
+/* ============ NAV ============ */
+nav.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:var(--glass);
+  backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);
+  border-top:1px solid var(--edge);
+  padding:6px 8px calc(8px + env(safe-area-inset-bottom));
+}
+nav.tabs .inner{max-width:520px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.tab{
+  padding:9px 4px 7px;border-radius:14px;text-align:center;color:var(--ink-3);
+  font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  transition:background .15s, color .15s, transform .12s;
+}
+.tab:active{transform:scale(.94)}
+.tab .ico{display:block;font-size:22px;margin-bottom:1px}
+.tab.on{color:var(--accent-text);background:var(--accent-soft)}
+
+/* ============ SETTINGS ============ */
+dialog.settings{
+  border:none;border-radius:24px 24px 0 0;padding:0;
+  width:100%;max-width:560px;margin:auto auto 0;
+  background:var(--card-solid);color:var(--ink);
+  max-height:88dvh;
+}
+dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
+.set-head{
+  position:sticky;top:0;background:var(--card-solid);z-index:2;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 20px 12px;border-bottom:1px solid var(--line);
+}
+.set-head h3{font-size:19px;font-weight:800}
+.set-close{font-size:15px;font-weight:800;color:var(--accent-text);padding:8px 10px}
+.set-body{padding:14px 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.set-note{font-size:13.5px;color:var(--ink-2);margin-bottom:14px}
+.set-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:11px 0;border-bottom:1px solid var(--line);
+}
+.set-row label{font-size:15px;font-weight:650;flex:1}
+.set-row .unit{font-size:13px;color:var(--ink-3);margin-left:4px}
+.set-row input{
+  width:88px;padding:9px 10px;border-radius:11px;border:2px solid var(--line);
+  background:var(--bg);font-size:16px;font-weight:700;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.set-h{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);margin:20px 0 4px}
+.resetbtn{
+  width:100%;margin-top:18px;padding:13px;border-radius:14px;
+  border:2px solid var(--danger);color:var(--danger);font-weight:800;font-size:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#00D4FF"/>
+            <stop offset=".5" stop-color="#7A3BFF"/>
+            <stop offset="1" stop-color="#FF3D9A"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+        <text x="32" y="45" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="bold" text-anchor="middle" fill="#fff">$</text>
+      </svg>
+      <div class="wordmark">
+        <h1>Commish<span class="dot">.</span></h1>
+        <div class="tag">know your number</div>
+      </div>
+    </div>
+    <button class="gear" id="gearBtn" aria-label="Settings">⚙️</button>
+  </header>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="screen active" id="scr-calc">
+
+    <div class="card">
+      <div class="q"><span class="step">1</span>What did it sell for?</div>
+      <div class="money-wrap"><span class="sym">$</span>
+        <input id="inSale" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Sale price">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q"><span class="step">2</span>What&rsquo;s the 100% Retail price?</div>
+      <div class="money-wrap"><span class="sym">$</span>
+        <input id="inRetail" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Retail price">
+      </div>
+      <div class="hint">Copy the <b>&ldquo;100% Retail&rdquo;</b> number from your pricing sheet for this job.</div>
+    </div>
+
+    <div class="card">
+      <div class="q"><span class="step">3</span>How are they paying?</div>
+      <div class="paybtns" id="payBtns"></div>
+      <select class="plan" id="planSel" hidden aria-label="Financing plan"></select>
+    </div>
+
+    <div class="card">
+      <div class="toggle-row">
+        <div>
+          <div class="q">Self&#8209;generated lead?</div>
+          <div class="hint" style="margin-top:2px">You found this customer yourself (+10% bonus)</div>
+        </div>
+        <span class="switch">
+          <input type="checkbox" id="inSelfGen" aria-label="Self-generated lead">
+          <span class="track"></span><span class="knob"></span>
+        </span>
+      </div>
+    </div>
+
+    <div id="resultBox"></div>
+
+    <div id="saveArea" hidden>
+      <div class="namewrap">
+        <input id="inName" placeholder="Customer name (optional)" aria-label="Customer name">
+      </div>
+      <button class="savebtn" id="saveBtn">💾 Save this deal</button>
+    </div>
+  </section>
+
+  <!-- ============ DEALS ============ -->
+  <section class="screen" id="scr-deals">
+    <h2 class="section">My saved deals</h2>
+    <div id="dealsList"></div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="screen" id="scr-stats">
+    <h2 class="section">My pay</h2>
+    <div id="statsBox"></div>
+    <h2 class="section">Month by month</h2>
+    <div id="histBox"></div>
+  </section>
+</div>
+
+<nav class="tabs">
+  <div class="inner">
+    <button class="tab on" data-scr="calc"><span class="ico">🧮</span>Calculator</button>
+    <button class="tab" data-scr="deals"><span class="ico">📋</span>My Deals</button>
+    <button class="tab" data-scr="stats"><span class="ico">📈</span>My Pay</button>
+  </div>
+</nav>
+
+<div class="saved-toast" id="toast">Cha-ching! Saved 🎉</div>
+
+<!-- ============ SETTINGS ============ -->
+<dialog class="settings" id="setDlg">
+  <div class="set-head">
+    <h3>Settings</h3>
+    <button class="set-close" id="setClose">Done</button>
+  </div>
+  <div class="set-body">
+    <p class="set-note">These match the commission sheet. Only change them if your comp plan changes.</p>
+    <div class="set-h">The formula</div>
+    <div id="ruleRows"></div>
+    <div class="set-h">Payment &amp; financing fees taken off the sale price first</div>
+    <div id="feeRows"></div>
+    <button class="resetbtn" id="resetBtn">Reset everything to defaults</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+/* ================= ENGINE =================
+   Dissected from the LeafFilter pricing sheet:
+   commPrice  = salePrice × paymentFactor − deduct(500)
+   par        = retail × 65%
+   commission = (commPrice − par) × 40%  +  par × 8%
+   below par  → flat 1% of sale price (minimum)
+   self-gen   → + 10% of (sale − 500)
+*/
+const DEFAULTS = {
+  parPct: 65,      // Par = this % of true retail
+  ratePct: 40,     // % you keep of everything above Par
+  basePct: 8,      // base pay: % of Par
+  deduct: 500,     // taken off the top of every sale
+  floorPct: 1,     // below-par minimum, % of sale price
+  selfGenPct: 10,  // self-gen bonus, % of (sale − deduct)
+};
+const METHODS = [
+  {k:'check', label:'Cash / Check',  sub:'no fee',           factor:1.0},
+  {k:'card',  label:'Credit Card',   sub:'Visa · MC · Disc', factor:0.97},
+  {k:'amex',  label:'Amex',          sub:'5% fee',           factor:0.95},
+  {k:'fin',   label:'Financing',     sub:'pick the plan',    factor:null},
+];
+const PLANS = [
+  {k:'gs1509', label:'⭐ GreenSky 1509 (most common)',  factor:1.0},
+  {k:'wfnofee',label:'⭐ Wells Fargo — no-fee plan',    factor:1.0},
+  {k:'wf1148', label:'Wells Fargo 1148 — 6 mo 0%',   factor:0.9575},
+  {k:'wf1019', label:'Wells Fargo 1019 — 12 mo 0%',  factor:0.9375},
+  {k:'wf1157', label:'Wells Fargo 1157 — 6.9% APR',  factor:0.9125},
+  {k:'wf1197', label:'Wells Fargo 1197 — 9.99% APR', factor:0.925},
+  {k:'wf2225', label:'Wells Fargo 2225 — 12.9% APR', factor:0.95},
+  {k:'wf3198', label:'Wells Fargo 3198 — 5.99% APR', factor:0.865},
+  {k:'wf4073', label:'Wells Fargo 4073 — 18 mo 0%',  factor:0.8925},
+  {k:'wf4079', label:'Wells Fargo 4079 — 24 mo 0%',  factor:0.8725},
+  {k:'wf4091', label:'Wells Fargo 4091 — 36 mo 0%',  factor:0.8475},
+  {k:'wf4103', label:'Wells Fargo 4103 — 48 mo 0%',  factor:0.8225},
+  {k:'wf4115', label:'Wells Fargo 4115 — 60 mo 0%',  factor:0.805},
+  {k:'gs2511', label:'GreenSky 2511 — 6 mo 0%',      factor:0.9425},
+  {k:'gs2521', label:'GreenSky 2521 — 12 mo 0%',     factor:0.9145},
+  {k:'gs2531', label:'GreenSky 2531 — 18 mo 0%',     factor:0.925},
+  {k:'gs2749', label:'GreenSky 2749 — 9.99% APR',    factor:0.9375},
+  {k:'gen199', label:'Genesis — 19.9% APR',          factor:0.8825},
+];
+
+const LS_KEY = 'commish.v1';
+let state = load();
+function load(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(LS_KEY));
+    if(raw && raw.settings && raw.deals){
+      raw.settings = Object.assign({}, DEFAULTS, raw.settings);
+      raw.factors  = Object.assign({}, defaultFactors(), raw.factors);
+      return raw;
+    }
+  }catch(e){}
+  return { settings: {...DEFAULTS}, factors: defaultFactors(), deals: [] };
+}
+function defaultFactors(){
+  const f = {check:1.0, card:0.97, amex:0.95};
+  PLANS.forEach(p => f[p.k] = p.factor);
+  return f;
+}
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+
+function calc(sale, retail, methodKey, selfGen){
+  const s = state.settings;
+  const factor = state.factors[methodKey] ?? 1;
+  const commPrice = sale * factor - s.deduct;
+  const par  = retail * s.parPct/100;
+  const base = par * s.basePct/100;
+  const belowPar = commPrice < par;
+  let commission = belowPar
+    ? sale * s.floorPct/100
+    : (commPrice - par) * s.ratePct/100 + base;
+  let bonus = 0;
+  if(selfGen){ bonus = (sale - s.deduct) * s.selfGenPct/100; commission += bonus; }
+  const pctRetail = retail > 0 ? (sale - s.deduct)/retail*100 : 0;
+  return { commission: Math.max(0, commission), commPrice, par, base, belowPar, bonus,
+           pctRetail, pctOfSale: sale>0 ? commission/sale*100 : 0 };
+}
+
+/* ================= HELPERS ================= */
+const $ = sel => document.querySelector(sel);
+const fmt$ = n => '$' + Math.round(n).toLocaleString('en-US');
+function parseMoney(str){
+  const n = parseFloat(String(str).replace(/[^0-9.]/g,''));
+  return isFinite(n) ? n : 0;
+}
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+/* live comma formatting — makes typing feel like money */
+function fmtInput(el){
+  const raw = el.value.replace(/[^0-9.]/g,'');
+  if(!raw){ el.value=''; return; }
+  const dot = raw.indexOf('.');
+  const intPart = dot>=0 ? raw.slice(0,dot) : raw;
+  const decPart = dot>=0 ? '.'+raw.slice(dot+1).replace(/\./g,'').slice(0,2) : '';
+  el.value = (intPart ? Number(intPart).toLocaleString('en-US') : '0') + decPart;
+}
+
+/* animated count-up on the big number */
+let lastComm = 0;
+function countUp(el, from, to){
+  if(reduceMotion() || Math.abs(to-from) < 1){ el.textContent = fmt$(to); return; }
+  const t0 = performance.now(), dur = 480;
+  (function step(t){
+    const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = fmt$(from+(to-from)*e);
+    if(p<1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* tiny synth cha-ching (plays on save — user gesture) */
+let audioCtx = null;
+function chaChing(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const c = audioCtx;
+    if(c.state==='suspended') c.resume();
+    const ping=(f,t0,d,vol)=>{
+      const o=c.createOscillator(), g=c.createGain();
+      o.type='sine'; o.frequency.value=f;
+      o.connect(g); g.connect(c.destination);
+      const T=c.currentTime+t0;
+      g.gain.setValueAtTime(0.0001,T);
+      g.gain.exponentialRampToValueAtTime(vol,T+0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001,T+d);
+      o.start(T); o.stop(T+d+0.05);
+    };
+    ping(1318.5,0,.16,.12); ping(1760,.085,.24,.14); ping(2637,.09,.18,.05);
+  }catch(e){}
+}
+function buzz(pattern){ try{ navigator.vibrate && navigator.vibrate(pattern); }catch(e){} }
+
+/* ================= CALCULATOR UI ================= */
+let curMethod = 'check';
+function methodLabel(key){
+  const m = METHODS.find(m=>m.k===key); if(m && m.k!=='fin') return m.label;
+  const p = PLANS.find(p=>p.k===key);   return p ? p.label.replace('⭐ ','') : key;
+}
+function renderPayBtns(){
+  const box = $('#payBtns'); box.innerHTML='';
+  METHODS.forEach(m=>{
+    const b = document.createElement('button');
+    b.className = 'paybtn'; b.type='button';
+    const isFin = m.k==='fin';
+    const on = isFin ? !!PLANS.find(p=>p.k===curMethod) : curMethod===m.k;
+    if(on) b.classList.add('on');
+    b.innerHTML = m.label + '<span class="sub">'+m.sub+'</span>';
+    b.onclick = ()=>{
+      buzz(8);
+      if(isFin){ $('#planSel').hidden=false; curMethod = $('#planSel').value || PLANS[0].k; }
+      else{ $('#planSel').hidden=true; curMethod = m.k; }
+      renderPayBtns(); update();
+    };
+    box.appendChild(b);
+  });
+}
+function renderPlanSel(){
+  const sel = $('#planSel');
+  sel.innerHTML = PLANS.map(p=>'<option value="'+p.k+'">'+p.label+'</option>').join('');
+  sel.onchange = ()=>{ curMethod = sel.value; update(); };
+}
+
+function update(){
+  const sale   = parseMoney($('#inSale').value);
+  const retail = parseMoney($('#inRetail').value);
+  const box = $('#resultBox');
+  const saveArea = $('#saveArea');
+
+  if(sale<=0 || retail<=0){
+    box.innerHTML = '<div class="result muted"><div class="label">You make</div>'+
+      '<div class="big-num">$ —</div>'+
+      '<div class="sub">'+(sale<=0?'Enter the sale price':'Enter the 100% Retail price')+' above 👆</div></div>';
+    saveArea.hidden = true;
+    lastComm = 0;
+    return;
+  }
+  const r = calc(sale, retail, curMethod, $('#inSelfGen').checked);
+
+  const pos = Math.min(1, Math.max(0, (r.pctRetail-40)/(210-40)));
+  const tick = p => ((p-40)/(210-40)*100).toFixed(1)+'%';
+
+  box.innerHTML =
+    (r.belowPar ? '<div class="warncard">😬 This price is <b>below Par</b> — it only pays the '+state.settings.floorPct+'% minimum. Try to sell above '+fmt$((r.par+state.settings.deduct)/(state.factors[curMethod]??1))+'.</div>' : '')+
+    '<div class="result">'+
+      '<div class="label">You make</div>'+
+      '<div class="big-num">'+fmt$(r.commission)+'</div>'+
+      '<div class="sub">'+r.pctOfSale.toFixed(1)+'% of the sale &nbsp;•&nbsp; sold at '+Math.round(r.pctRetail)+'% of retail</div>'+
+      (r.bonus>0 ? '<span class="flag">includes '+fmt$(r.bonus)+' self&#8209;gen bonus 🙌</span>':'')+
+      '<div class="breakdown">'+
+        '<div><span>Sale price</span><span class="money">'+fmt$(sale)+'</span></div>'+
+        '<div><span>After '+methodLabel(curMethod)+' fee &amp; $'+state.settings.deduct+'</span><span class="money">'+fmt$(r.commPrice)+'</span></div>'+
+        '<div><span>Par ('+state.settings.parPct+'% of retail)</span><span class="money">'+fmt$(r.par)+'</span></div>'+
+        (r.belowPar ? '' :
+        '<div><span>'+state.settings.ratePct+'% of the '+fmt$(r.commPrice-r.par)+' above Par</span><span class="money">'+fmt$((r.commPrice-r.par)*state.settings.ratePct/100)+'</span></div>'+
+        '<div><span>Base pay ('+state.settings.basePct+'% of Par)</span><span class="money">'+fmt$(r.base)+'</span></div>')+
+      '</div>'+
+    '</div>'+
+    '<div class="meter" aria-hidden="true">'+
+      '<div class="bar"></div>'+
+      '<div class="pinwrap"><div class="pin" style="left:'+(pos*100)+'%"></div></div>'+
+      '<div class="ticks">'+
+        '<span style="left:'+tick(65)+'">Par 65</span>'+
+        '<span style="left:'+tick(100)+'">100</span>'+
+        '<span style="left:'+tick(140)+'">140</span>'+
+        '<span style="left:'+tick(200)+'">200%</span>'+
+      '</div>'+
+      '<div class="youline">📍 Your deal: '+Math.round(r.pctRetail)+'% of retail</div>'+
+    '</div>';
+  const bn = box.querySelector('.big-num');
+  countUp(bn, lastComm, r.commission);
+  lastComm = r.commission;
+  saveArea.hidden = false;
+}
+
+/* ================= SAVE / DEALS ================= */
+function confetti(){
+  if(reduceMotion()) return;
+  const colors=['#00D4FF','#3D6BFF','#7A3BFF','#C438FF','#FF3D9A','#FF7A3D','#22C55E'];
+  for(let i=0;i<34;i++){
+    const s=document.createElement('span');
+    const isEmoji = i%8===0;
+    s.className='confetti'+(isEmoji?' emoji':'');
+    if(isEmoji) s.textContent='💸';
+    else s.style.background=colors[i%colors.length];
+    s.style.left=(4+Math.random()*92)+'vw';
+    s.style.animationDelay=(Math.random()*0.3)+'s';
+    s.style.setProperty('--dx',((Math.random()*2-1)*140)+'px');
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2100);
+  }
+}
+function saveDeal(){
+  const sale   = parseMoney($('#inSale').value);
+  const retail = parseMoney($('#inRetail').value);
+  if(sale<=0||retail<=0) return;
+  const r = calc(sale, retail, curMethod, $('#inSelfGen').checked);
+  state.deals.unshift({
+    id: Date.now(), ts: new Date().toISOString(),
+    name: $('#inName').value.trim(),
+    sale, retail, method: curMethod, selfGen: $('#inSelfGen').checked,
+    commission: Math.round(r.commission*100)/100,
+    pctRetail: Math.round(r.pctRetail),
+  });
+  save();
+  $('#inName').value='';
+  const t = $('#toast'); t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1700);
+  const bn = document.querySelector('#resultBox .big-num');
+  if(bn){ bn.classList.remove('pop'); void bn.offsetWidth; bn.classList.add('pop'); }
+  confetti(); chaChing(); buzz([14,50,14]);
+  renderDeals(); renderStats();
+}
+function delDeal(id){
+  const d = state.deals.find(d=>d.id===id);
+  if(!confirm('Delete this deal'+(d&&d.name?' ('+d.name+')':'')+'?')) return;
+  state.deals = state.deals.filter(d=>d.id!==id);
+  save(); renderDeals(); renderStats();
+}
+function renderDeals(){
+  const box = $('#dealsList');
+  if(!state.deals.length){
+    box.innerHTML = '<div class="empty"><span class="e">🗂️</span>No deals saved yet.<br>Run a number on the Calculator and hit <b>Save</b>.</div>';
+    return;
+  }
+  let html=''; let lastKey='';
+  const byMonthTotal = {};
+  state.deals.forEach(d=>{
+    const dt=new Date(d.ts); const key=dt.getFullYear()+'-'+dt.getMonth();
+    byMonthTotal[key]=(byMonthTotal[key]||0)+d.commission;
+  });
+  state.deals.forEach(d=>{
+    const dt = new Date(d.ts);
+    const key = dt.getFullYear()+'-'+dt.getMonth();
+    if(key!==lastKey){
+      html += '<div class="month-head"><span class="m">'+MONTHS[dt.getMonth()]+' '+dt.getFullYear()+'</span>'+
+              '<span class="t">'+fmt$(byMonthTotal[key])+'</span></div>';
+      lastKey=key;
+    }
+    html += '<div class="deal">'+
+      '<div class="who"><div class="nm">'+(d.name?escapeHtml(d.name):'Deal')+'</div>'+
+      '<div class="dt">'+dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' · '+methodLabel(d.method)+(d.selfGen?' · self&#8209;gen':'')+' · '+d.pctRetail+'% retail</div></div>'+
+      '<div class="amt"><div class="comm money">'+fmt$(d.commission)+'</div><div class="sale money">sold '+fmt$(d.sale)+'</div></div>'+
+      '<button class="del" aria-label="Delete deal" onclick="delDeal('+d.id+')">✕</button>'+
+    '</div>';
+  });
+  html += '<button class="csvbtn" onclick="exportCsv()">⬇️ Download my deals (CSV)</button>';
+  box.innerHTML = html;
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportCsv(){
+  const rows = [['Date','Customer','Sale Price','Retail','% of Retail','Payment','Self-Gen','Commission']];
+  state.deals.slice().reverse().forEach(d=>{
+    rows.push([new Date(d.ts).toLocaleDateString('en-US'), d.name||'', d.sale, d.retail, d.pctRetail+'%', methodLabel(d.method).replace(/—/g,'-'), d.selfGen?'yes':'no', d.commission]);
+  });
+  const csv = rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download = 'my-commissions.csv'; a.click();
+}
+
+/* ================= STATS =================
+   Pacing that makes sense to a rep:
+   - daily rate  = what you've made this month ÷ days into the month
+   - month pace  = banked this month + daily rate × days left in the month
+   - year finish = banked this year + that same daily rate × days left in the year
+   So the year projection always agrees with the month pace: keep selling like
+   this month, and that's where December 31 lands.
+*/
+function renderStats(){
+  const now = new Date();
+  const y=now.getFullYear(), m=now.getMonth();
+  const dom = now.getDate();
+  const dim = new Date(y, m+1, 0).getDate();
+  const doy = Math.floor((now - new Date(y,0,1))/864e5)+1;
+  const diy = ((y%4===0&&y%100!==0)||y%400===0)?366:365;
+
+  let monthSum=0, yearSum=0, monthN=0, yearN=0, best={sum:0,m:null,y:null};
+  const hist={};
+  state.deals.forEach(d=>{
+    const dt=new Date(d.ts);
+    const key=dt.getFullYear()*100+dt.getMonth();
+    if(!hist[key]) hist[key]={sum:0,n:0,y:dt.getFullYear(),m:dt.getMonth()};
+    hist[key].sum+=d.commission; hist[key].n++;
+    if(dt.getFullYear()===y){ yearSum+=d.commission; yearN++;
+      if(dt.getMonth()===m){ monthSum+=d.commission; monthN++; } }
+  });
+  Object.values(hist).forEach(h=>{ if(h.sum>best.sum) best=h; });
+
+  // this month's daily selling rate (falls back to the year's rate if the month is empty)
+  const daily = monthN ? monthSum/dom : (yearN ? yearSum/doy : 0);
+  const monthPace  = monthSum + daily*(dim-dom);
+  const yearFinish = yearSum  + daily*(diy-doy);
+
+  $('#statsBox').innerHTML =
+   '<div class="tiles">'+
+    '<div class="tile hero"><div class="lbl">Made this month</div><div class="val">'+fmt$(monthSum)+'</div>'+
+      '<div class="sub">'+monthN+' deal'+(monthN===1?'':'s')+' in '+MONTHS[m]+'</div></div>'+
+    '<div class="tile"><div class="lbl">'+MONTHS[m]+' pace 🔮</div><div class="val">'+fmt$(monthPace)+'</div><div class="sub">where this month ends at your pace</div></div>'+
+    '<div class="tile"><div class="lbl">Made this year</div><div class="val">'+fmt$(yearSum)+'</div><div class="sub">'+yearN+' deal'+(yearN===1?'':'s')+' in '+y+'</div></div>'+
+    '<div class="tile"><div class="lbl">Year finish 🏁</div><div class="val">'+fmt$(yearFinish)+'</div><div class="sub">Dec 31 if you keep '+MONTHS[m]+'&rsquo;s pace</div></div>'+
+    '<div class="tile"><div class="lbl">Average deal</div><div class="val">'+fmt$(yearN?yearSum/yearN:0)+'</div><div class="sub">commission per deal</div></div>'+
+    '<div class="tile"><div class="lbl">Best month 🏆</div><div class="val">'+(best.m===null?'—':fmt$(best.sum))+'</div><div class="sub">'+(best.m===null?'no deals yet':MONTHS[best.m]+' '+best.y)+'</div></div>'+
+   '</div>';
+
+  const keys=Object.keys(hist).sort((a,b)=>b-a);
+  $('#histBox').innerHTML = keys.length
+    ? keys.map(k=>{const h=hist[k];
+        return '<div class="hist-row"><span>'+MONTHS[h.m]+' '+h.y+' <span class="n">· '+h.n+' deal'+(h.n===1?'':'s')+'</span></span><span class="v money">'+fmt$(h.sum)+'</span></div>';
+      }).join('')
+    : '<div class="empty"><span class="e">📈</span>Save your first deal and your pay tracker starts here.</div>';
+}
+
+/* ================= SETTINGS ================= */
+const RULES = [
+  ['parPct',    'Par level', '% of retail'],
+  ['ratePct',   'You keep (above Par)', '%'],
+  ['basePct',   'Base pay', '% of Par'],
+  ['deduct',    'Off the top of every sale', '$'],
+  ['floorPct',  'Below-Par minimum', '% of sale'],
+  ['selfGenPct','Self-gen bonus', '% of sale'],
+];
+function renderSettings(){
+  $('#ruleRows').innerHTML = RULES.map(([k,lbl,unit])=>
+    '<div class="set-row"><label for="set-'+k+'">'+lbl+'<span class="unit">'+unit+'</span></label>'+
+    '<input id="set-'+k+'" inputmode="decimal" value="'+state.settings[k]+'" data-k="'+k+'"></div>'
+  ).join('');
+  const feeItems = [{k:'check',label:'Cash / Check'},{k:'card',label:'Credit Card'},{k:'amex',label:'Amex'},...PLANS];
+  $('#feeRows').innerHTML = feeItems.map(p=>
+    '<div class="set-row"><label for="fee-'+p.k+'">'+(p.label||'').replace('⭐ ','')+'<span class="unit">fee %</span></label>'+
+    '<input id="fee-'+p.k+'" inputmode="decimal" value="'+(Math.round((1-state.factors[p.k])*10000)/100)+'" data-f="'+p.k+'"></div>'
+  ).join('');
+  document.querySelectorAll('#ruleRows input').forEach(inp=>{
+    inp.onchange = ()=>{ const v=parseFloat(inp.value); if(isFinite(v)) state.settings[inp.dataset.k]=v; save(); update(); };
+  });
+  document.querySelectorAll('#feeRows input').forEach(inp=>{
+    inp.onchange = ()=>{ const v=parseFloat(inp.value); if(isFinite(v)) state.factors[inp.dataset.f]=1-v/100; save(); update(); };
+  });
+}
+
+/* ================= NAV / INIT ================= */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick = ()=>{
+    buzz(8);
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+    t.classList.add('on');
+    $('#scr-'+t.dataset.scr).classList.add('active');
+    if(t.dataset.scr==='deals') renderDeals();
+    if(t.dataset.scr==='stats') renderStats();
+    window.scrollTo({top:0});
+  };
+});
+$('#gearBtn').onclick = ()=>{ renderSettings(); $('#setDlg').showModal(); };
+$('#setClose').onclick = ()=>$('#setDlg').close();
+$('#resetBtn').onclick = ()=>{
+  if(!confirm('Reset all rates and fees to the sheet defaults? (Your saved deals are kept.)')) return;
+  state.settings={...DEFAULTS}; state.factors=defaultFactors(); save(); renderSettings(); update();
+};
+['inSale','inRetail'].forEach(id=>{
+  const el = document.getElementById(id);
+  el.addEventListener('input', ()=>{ fmtInput(el); update(); });
+});
+$('#inSelfGen').addEventListener('change', update);
+$('#saveBtn').onclick = saveDeal;
+
+renderPlanSel();
+renderPayBtns();
+update();
+renderDeals();
+renderStats();
+</script>
+</body>
+</html>
