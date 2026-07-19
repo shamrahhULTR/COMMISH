@@ -535,7 +535,7 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
       <div class="toggle-row">
         <div style="flex:1">
           <div class="q" style="margin-bottom:2px">Off the top?</div>
-          <div class="hint" style="margin-top:2px">Your pricing sheet builds <b>$500</b> into every job and takes it back out before commission. Set to 0 if your office doesn&rsquo;t charge it.</div>
+          <div class="hint" style="margin-top:2px">Leave <b>0</b> unless your office takes a set amount off every sale before commission. (The pricing sheet uses <b>$500</b> — type 500 to match it exactly.)</div>
         </div>
         <div class="money-wrap" style="flex:0 0 132px;padding:4px 12px">
           <span class="sym" style="font-size:20px">$</span>
@@ -581,8 +581,8 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
         <p>Par is <b>65% of the job&rsquo;s true retail</b>. Sell above it and you earn <b>40% of everything over Par</b>, plus a base of <b>8% of Par</b>. Sell at or below Par and the deal only pays the 1% minimum — the meter under your number shows exactly where your deal landed.</p>
       </details>
       <details>
-        <summary>What&rsquo;s the &ldquo;Off the top&rdquo; $500?</summary>
-        <p>Your pricing sheet quietly adds <b>$500</b> to every job and pulls it back out before commission is figured — from both the sale price and the retail. The app matches that. If your office doesn&rsquo;t charge it, set it to <b>0</b> on the calculator and every saved deal updates instantly.</p>
+        <summary>What&rsquo;s the &ldquo;Off the top&rdquo; box?</summary>
+        <p>Some offices take a set amount off every sale before commission. The official pricing sheet builds <b>$500</b> into every job (it&rsquo;s inside the 100% Retail price and comes back out of the sale) — type <b>500</b> in the box to match that sheet exactly. Leave it at <b>0</b> if your office doesn&rsquo;t charge it. Changing it re-figures every saved deal instantly.</p>
       </details>
       <details>
         <summary>Do financing plans cost me money?</summary>
@@ -655,7 +655,7 @@ const DEFAULTS = {
   parPct: 65,      // Par = this % of true retail
   ratePct: 40,     // % you keep of everything above Par
   basePct: 8,      // base pay: % of Par
-  deduct: 500,     // taken off the top of every sale
+  deduct: 0,       // off-the-top deduction — default 0; the sheet uses 500, add it if your office charges it
   floorPct: 1,     // below-par minimum, % of sale price
   selfGenPct: 10,  // self-gen bonus, % of (sale − deduct)
 };
@@ -1086,9 +1086,15 @@ function settingsChanged(){
   save(); recalcDeals(); syncDeduct(); update(); renderDeals(); renderStats();
 }
 
-/* one-time migration: v2 fixed Par to use true retail (100% − deduction);
-   re-figure deals saved under the old math */
-if((state.v||1) < 2){ state.v = 2; recalcDeals(); }
+/* one-time migrations, re-figuring saved deals each time:
+   v2 — Par now uses true retail (100% − deduction)
+   v3 — off-the-top deduction defaults to 0 (was 500); users who had the old
+        default get 0, anyone who typed a custom amount keeps it */
+if((state.v||1) < 3){
+  if(state.settings.deduct === 500) state.settings.deduct = 0;
+  state.v = 3;
+  recalcDeals();
+}
 
 syncDeduct();
 renderPlanSel();
