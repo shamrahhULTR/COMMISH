@@ -387,6 +387,36 @@ select.plan{
 .hist-row .n{color:var(--ink-2);font-size:14px;font-weight:600}
 .hist-row .v{font-variant-numeric:tabular-nums;color:var(--green)}
 
+/* ============ HELP / FAQ ============ */
+.faq details{
+  background:var(--card);border:1px solid var(--edge);border-radius:15px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:14px 16px;margin-bottom:10px;
+}
+.faq summary{
+  font-weight:750;font-size:16px;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent-text);flex:0 0 auto}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:var(--ink-2);font-size:14.5px;line-height:1.5}
+.faq details p b{color:var(--ink)}
+.supportcard{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;text-align:center;margin-top:18px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.supportcard .big{font-size:18px;font-weight:800}
+.supportcard p{color:var(--ink-2);font-size:14.5px;margin:6px 0 14px}
+.supportbtn{
+  display:inline-block;padding:14px 28px;border-radius:15px;text-decoration:none;
+  background:var(--grad);color:#fff;font-weight:800;font-size:16px;
+  box-shadow:0 10px 26px rgba(122,59,255,.4);
+}
+.version{text-align:center;color:var(--ink-3);font-size:12px;margin-top:20px;font-weight:600}
+
 /* ============ NAV ============ */
 nav.tabs{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
@@ -395,7 +425,7 @@ nav.tabs{
   border-top:1px solid var(--edge);
   padding:6px 8px calc(8px + env(safe-area-inset-bottom));
 }
-nav.tabs .inner{max-width:520px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+nav.tabs .inner{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .tab{
   padding:9px 4px 7px;border-radius:14px;text-align:center;color:var(--ink-3);
   font-size:12.5px;font-weight:800;letter-spacing:.02em;
@@ -501,6 +531,19 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
       </div>
     </div>
 
+    <div class="card">
+      <div class="toggle-row">
+        <div style="flex:1">
+          <div class="q" style="margin-bottom:2px">Off the top?</div>
+          <div class="hint" style="margin-top:2px">Your pricing sheet builds <b>$500</b> into every job and takes it back out before commission. Set to 0 if your office doesn&rsquo;t charge it.</div>
+        </div>
+        <div class="money-wrap" style="flex:0 0 132px;padding:4px 12px">
+          <span class="sym" style="font-size:20px">$</span>
+          <input id="inDeduct" inputmode="numeric" autocomplete="off" aria-label="Off-the-top deduction" style="font-size:24px">
+        </div>
+      </div>
+    </div>
+
     <div id="resultBox"></div>
 
     <div id="saveArea" hidden>
@@ -524,6 +567,47 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
     <h2 class="section">Month by month</h2>
     <div id="histBox"></div>
   </section>
+
+  <!-- ============ HELP ============ -->
+  <section class="screen" id="scr-help">
+    <h2 class="section">Frequently asked</h2>
+    <div class="faq">
+      <details>
+        <summary>Where do I find the &ldquo;100% Retail&rdquo; price?</summary>
+        <p>It&rsquo;s on your pricing sheet — the <b>100% Retail</b> row for the job. Type it in exactly as it shows. The app already knows the sheet builds $500 into that number and handles it for you.</p>
+      </details>
+      <details>
+        <summary>What is Par, and how do I get paid?</summary>
+        <p>Par is <b>65% of the job&rsquo;s true retail</b>. Sell above it and you earn <b>40% of everything over Par</b>, plus a base of <b>8% of Par</b>. Sell at or below Par and the deal only pays the 1% minimum — the meter under your number shows exactly where your deal landed.</p>
+      </details>
+      <details>
+        <summary>What&rsquo;s the &ldquo;Off the top&rdquo; $500?</summary>
+        <p>Your pricing sheet quietly adds <b>$500</b> to every job and pulls it back out before commission is figured — from both the sale price and the retail. The app matches that. If your office doesn&rsquo;t charge it, set it to <b>0</b> on the calculator and every saved deal updates instantly.</p>
+      </details>
+      <details>
+        <summary>Do financing plans cost me money?</summary>
+        <p><b>GreenSky 1509 and the no-fee Wells Fargo plans cost you nothing</b> — the customer pays the admin fee, so you get paid like a cash deal. Most other plans carry a dealer fee that shrinks your commissionable price; the app applies each plan&rsquo;s exact fee automatically. Every fee is editable in Settings ⚙️.</p>
+      </details>
+      <details>
+        <summary>How do the pace projections work?</summary>
+        <p>The app takes what you&rsquo;ve made this month and your daily rate, then runs that pace to the end of the month and to <b>Dec 31</b>. Every deal you save moves both numbers immediately — keep closing and watch the year-finish climb.</p>
+      </details>
+      <details>
+        <summary>Is my data private?</summary>
+        <p>Yes — everything stays <b>on your phone</b>. Nothing is uploaded anywhere. Use <b>Download my deals (CSV)</b> on the My Deals tab to keep a backup or send your numbers to payroll.</p>
+      </details>
+      <details>
+        <summary>My commission doesn&rsquo;t match my check</summary>
+        <p>First check the payment method and the fee for the exact financing plan used. Then check the &ldquo;Off the top&rdquo; amount and your rates in Settings ⚙️ — every office runs slightly different numbers, and you can tune all of them without touching code.</p>
+      </details>
+    </div>
+    <div class="supportcard">
+      <div class="big">Still stuck? 💬</div>
+      <p>Send the deal numbers and a screenshot — we&rsquo;ll get you the right answer fast.</p>
+      <a class="supportbtn" href="mailto:reakwonjones@outlook.com?subject=Commish%20support">Contact support</a>
+    </div>
+    <div class="version">Commish v1.3 · your numbers, verified</div>
+  </section>
 </div>
 
 <nav class="tabs">
@@ -531,6 +615,7 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
     <button class="tab on" data-scr="calc"><span class="ico">🧮</span>Calculator</button>
     <button class="tab" data-scr="deals"><span class="ico">📋</span>My Deals</button>
     <button class="tab" data-scr="stats"><span class="ico">📈</span>My Pay</button>
+    <button class="tab" data-scr="help"><span class="ico">💬</span>Help</button>
   </div>
 </nav>
 
@@ -555,12 +640,16 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
 <script>
 'use strict';
 /* ================= ENGINE =================
-   Dissected from the LeafFilter pricing sheet:
-   commPrice  = salePrice × paymentFactor − deduct(500)
-   par        = retail × 65%
+   Dissected from the LeafFilter pricing sheet (verified against its cells):
+   The sheet builds $500 into every price, so the "100% Retail" the rep
+   copies ALREADY includes it — strip it back out before finding Par.
+   trueRetail = retailEntered − deduct(500)
+   commPrice  = salePrice × paymentFactor − deduct
+   par        = trueRetail × 65%
    commission = (commPrice − par) × 40%  +  par × 8%
    below par  → flat 1% of sale price (minimum)
-   self-gen   → + 10% of (sale − 500)
+   self-gen   → + 10% of (sale − deduct)
+   Checked vs sheet: $2,085 check → $387, card $362, Amex $345, SG $545.
 */
 const DEFAULTS = {
   parPct: 65,      // Par = this % of true retail
@@ -577,7 +666,7 @@ const METHODS = [
   {k:'fin',   label:'Financing',     sub:'pick the plan',    factor:null},
 ];
 const PLANS = [
-  {k:'gs1509', label:'⭐ GreenSky 1509 (most common)',  factor:1.0},
+  {k:'gs1509', label:'⭐ GreenSky 1509 (most common · no fee to you)',  factor:1.0},
   {k:'wfnofee',label:'⭐ Wells Fargo — no-fee plan',    factor:1.0},
   {k:'wf1148', label:'Wells Fargo 1148 — 6 mo 0%',   factor:0.9575},
   {k:'wf1019', label:'Wells Fargo 1019 — 12 mo 0%',  factor:0.9375},
@@ -620,8 +709,9 @@ function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
 function calc(sale, retail, methodKey, selfGen){
   const s = state.settings;
   const factor = state.factors[methodKey] ?? 1;
+  const trueRetail = Math.max(0, retail - s.deduct);   // sheet's "100% Retail" includes the deduction
   const commPrice = sale * factor - s.deduct;
-  const par  = retail * s.parPct/100;
+  const par  = trueRetail * s.parPct/100;
   const base = par * s.basePct/100;
   const belowPar = commPrice < par;
   let commission = belowPar
@@ -629,9 +719,19 @@ function calc(sale, retail, methodKey, selfGen){
     : (commPrice - par) * s.ratePct/100 + base;
   let bonus = 0;
   if(selfGen){ bonus = (sale - s.deduct) * s.selfGenPct/100; commission += bonus; }
-  const pctRetail = retail > 0 ? (sale - s.deduct)/retail*100 : 0;
+  const pctRetail = trueRetail > 0 ? (sale - s.deduct)/trueRetail*100 : 0;
   return { commission: Math.max(0, commission), commPrice, par, base, belowPar, bonus,
-           pctRetail, pctOfSale: sale>0 ? commission/sale*100 : 0 };
+           trueRetail, pctRetail, pctOfSale: sale>0 ? commission/sale*100 : 0 };
+}
+
+/* re-run every saved deal through the current formula & rates */
+function recalcDeals(){
+  state.deals.forEach(d=>{
+    const r = calc(d.sale, d.retail, d.method, d.selfGen);
+    d.commission = Math.round(r.commission*100)/100;
+    d.pctRetail  = Math.round(r.pctRetail);
+  });
+  save();
 }
 
 /* ================= HELPERS ================= */
@@ -734,11 +834,21 @@ function update(){
   }
   const r = calc(sale, retail, curMethod, $('#inSelfGen').checked);
 
+  if(r.trueRetail <= 0){
+    box.innerHTML = '<div class="result muted"><div class="label">You make</div>'+
+      '<div class="big-num">$ —</div>'+
+      '<div class="sub">That retail price looks too low — double-check the 100% Retail number 👆</div></div>';
+    saveArea.hidden = true;
+    lastComm = 0;
+    return;
+  }
+
   const pos = Math.min(1, Math.max(0, (r.pctRetail-40)/(210-40)));
   const tick = p => ((p-40)/(210-40)*100).toFixed(1)+'%';
+  const d = state.settings.deduct;
 
   box.innerHTML =
-    (r.belowPar ? '<div class="warncard">😬 This price is <b>below Par</b> — it only pays the '+state.settings.floorPct+'% minimum. Try to sell above '+fmt$((r.par+state.settings.deduct)/(state.factors[curMethod]??1))+'.</div>' : '')+
+    (r.belowPar ? '<div class="warncard">😬 This price is <b>below Par</b> — it only pays the '+state.settings.floorPct+'% minimum. Try to sell above '+fmt$((r.par+d)/(state.factors[curMethod]??1))+'.</div>' : '')+
     '<div class="result">'+
       '<div class="label">You make</div>'+
       '<div class="big-num">'+fmt$(r.commission)+'</div>'+
@@ -746,8 +856,9 @@ function update(){
       (r.bonus>0 ? '<span class="flag">includes '+fmt$(r.bonus)+' self&#8209;gen bonus 🙌</span>':'')+
       '<div class="breakdown">'+
         '<div><span>Sale price</span><span class="money">'+fmt$(sale)+'</span></div>'+
-        '<div><span>After '+methodLabel(curMethod)+' fee &amp; $'+state.settings.deduct+'</span><span class="money">'+fmt$(r.commPrice)+'</span></div>'+
-        '<div><span>Par ('+state.settings.parPct+'% of retail)</span><span class="money">'+fmt$(r.par)+'</span></div>'+
+        '<div><span>After '+methodLabel(curMethod)+' fee'+(d>0?' &amp; $'+d.toLocaleString('en-US')+' off top':'')+'</span><span class="money">'+fmt$(r.commPrice)+'</span></div>'+
+        (d>0 ? '<div><span>True job retail (100% &minus; $'+d.toLocaleString('en-US')+')</span><span class="money">'+fmt$(r.trueRetail)+'</span></div>' : '')+
+        '<div><span>Par ('+state.settings.parPct+'% of true retail)</span><span class="money">'+fmt$(r.par)+'</span></div>'+
         (r.belowPar ? '' :
         '<div><span>'+state.settings.ratePct+'% of the '+fmt$(r.commPrice-r.par)+' above Par</span><span class="money">'+fmt$((r.commPrice-r.par)*state.settings.ratePct/100)+'</span></div>'+
         '<div><span>Base pay ('+state.settings.basePct+'% of Par)</span><span class="money">'+fmt$(r.base)+'</span></div>')+
@@ -928,10 +1039,10 @@ function renderSettings(){
     '<input id="fee-'+p.k+'" inputmode="decimal" value="'+(Math.round((1-state.factors[p.k])*10000)/100)+'" data-f="'+p.k+'"></div>'
   ).join('');
   document.querySelectorAll('#ruleRows input').forEach(inp=>{
-    inp.onchange = ()=>{ const v=parseFloat(inp.value); if(isFinite(v)) state.settings[inp.dataset.k]=v; save(); update(); };
+    inp.onchange = ()=>{ const v=parseFloat(inp.value); if(isFinite(v)) state.settings[inp.dataset.k]=v; settingsChanged(); };
   });
   document.querySelectorAll('#feeRows input').forEach(inp=>{
-    inp.onchange = ()=>{ const v=parseFloat(inp.value); if(isFinite(v)) state.factors[inp.dataset.f]=1-v/100; save(); update(); };
+    inp.onchange = ()=>{ const v=parseFloat(inp.value); if(isFinite(v)) state.factors[inp.dataset.f]=1-v/100; settingsChanged(); };
   });
 }
 
@@ -951,8 +1062,8 @@ document.querySelectorAll('.tab').forEach(t=>{
 $('#gearBtn').onclick = ()=>{ renderSettings(); $('#setDlg').showModal(); };
 $('#setClose').onclick = ()=>$('#setDlg').close();
 $('#resetBtn').onclick = ()=>{
-  if(!confirm('Reset all rates and fees to the sheet defaults? (Your saved deals are kept.)')) return;
-  state.settings={...DEFAULTS}; state.factors=defaultFactors(); save(); renderSettings(); update();
+  if(!confirm('Reset all rates and fees to the sheet defaults? (Your saved deals are kept and re-figured.)')) return;
+  state.settings={...DEFAULTS}; state.factors=defaultFactors(); renderSettings(); settingsChanged();
 };
 ['inSale','inRetail'].forEach(id=>{
   const el = document.getElementById(id);
@@ -961,6 +1072,25 @@ $('#resetBtn').onclick = ()=>{
 $('#inSelfGen').addEventListener('change', update);
 $('#saveBtn').onclick = saveDeal;
 
+/* off-the-top deduction — visible on the calculator, synced with Settings */
+const elDeduct = document.getElementById('inDeduct');
+function syncDeduct(){ elDeduct.value = (state.settings.deduct||0).toLocaleString('en-US'); }
+elDeduct.addEventListener('input', ()=>{
+  fmtInput(elDeduct);
+  state.settings.deduct = parseMoney(elDeduct.value);
+  save(); recalcDeals(); update(); renderDeals(); renderStats();
+});
+
+/* any rate/fee change re-figures every saved deal too */
+function settingsChanged(){
+  save(); recalcDeals(); syncDeduct(); update(); renderDeals(); renderStats();
+}
+
+/* one-time migration: v2 fixed Par to use true retail (100% − deduction);
+   re-figure deals saved under the old math */
+if((state.v||1) < 2){ state.v = 2; recalcDeals(); }
+
+syncDeduct();
 renderPlanSel();
 renderPayBtns();
 update();
