@@ -509,7 +509,7 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
       <div class="money-wrap"><span class="sym">$</span>
         <input id="inRetail" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Retail price">
       </div>
-      <div class="hint">Copy the <b>&ldquo;100% Retail&rdquo;</b> number from your pricing sheet for this job.</div>
+      <div class="hint">Enter the <b>&ldquo;100% Retail&rdquo;</b> number for this job, exactly as it shows.</div>
     </div>
 
     <div class="card">
@@ -528,19 +528,6 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
           <input type="checkbox" id="inSelfGen" aria-label="Self-generated lead">
           <span class="track"></span><span class="knob"></span>
         </span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="toggle-row">
-        <div style="flex:1">
-          <div class="q" style="margin-bottom:2px">Off the top?</div>
-          <div class="hint" style="margin-top:2px">Leave <b>0</b> unless your office takes a set amount off every sale before commission. (The pricing sheet uses <b>$500</b> — type 500 to match it exactly.)</div>
-        </div>
-        <div class="money-wrap" style="flex:0 0 132px;padding:4px 12px">
-          <span class="sym" style="font-size:20px">$</span>
-          <input id="inDeduct" inputmode="numeric" autocomplete="off" aria-label="Off-the-top deduction" style="font-size:24px">
-        </div>
       </div>
     </div>
 
@@ -574,15 +561,15 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
     <div class="faq">
       <details>
         <summary>Where do I find the &ldquo;100% Retail&rdquo; price?</summary>
-        <p>It&rsquo;s on your pricing sheet — the <b>100% Retail</b> row for the job. Type it in exactly as it shows. The app already knows the sheet builds $500 into that number and handles it for you.</p>
+        <p>It&rsquo;s the <b>100% Retail</b> number for the job — the same one you price from. Type it in exactly as it shows. Not sure where yours is? Ask your manager once and you&rsquo;re set.</p>
       </details>
       <details>
         <summary>What is Par, and how do I get paid?</summary>
         <p>Par is <b>65% of the job&rsquo;s true retail</b>. Sell above it and you earn <b>40% of everything over Par</b>, plus a base of <b>8% of Par</b>. Sell at or below Par and the deal only pays the 1% minimum — the meter under your number shows exactly where your deal landed.</p>
       </details>
       <details>
-        <summary>What&rsquo;s the &ldquo;Off the top&rdquo; box?</summary>
-        <p>Some offices take a set amount off every sale before commission. The official pricing sheet builds <b>$500</b> into every job (it&rsquo;s inside the 100% Retail price and comes back out of the sale) — type <b>500</b> in the box to match that sheet exactly. Leave it at <b>0</b> if your office doesn&rsquo;t charge it. Changing it re-figures every saved deal instantly.</p>
+        <summary>What&rsquo;s &ldquo;Off the top&rdquo; in Settings?</summary>
+        <p>Some offices take a set amount off every sale before commission is figured. If yours does, open Settings ⚙️ and put that amount in <b>&ldquo;Off the top of every sale&rdquo;</b> — every deal, including ones you already saved, re-figures instantly. Leave it at <b>0</b> if your office doesn&rsquo;t charge one.</p>
       </details>
       <details>
         <summary>Do financing plans cost me money?</summary>
@@ -604,7 +591,7 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
     <div class="supportcard">
       <div class="big">Still stuck? 💬</div>
       <p>Send the deal numbers and a screenshot — we&rsquo;ll get you the right answer fast.</p>
-      <a class="supportbtn" href="mailto:reakwonjones@outlook.com?subject=Commish%20support">Contact support</a>
+      <a class="supportbtn" href="mailto:rj@whosystem.com?subject=Commish%20support">Contact support</a>
     </div>
     <div class="version">Commish v1.3 · your numbers, verified</div>
   </section>
@@ -628,7 +615,7 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
     <button class="set-close" id="setClose">Done</button>
   </div>
   <div class="set-body">
-    <p class="set-note">These match the commission sheet. Only change them if your comp plan changes.</p>
+    <p class="set-note">These control how your pay is figured. Only change them if your comp plan changes.</p>
     <div class="set-h">The formula</div>
     <div id="ruleRows"></div>
     <div class="set-h">Payment &amp; financing fees taken off the sale price first</div>
@@ -1072,18 +1059,9 @@ $('#resetBtn').onclick = ()=>{
 $('#inSelfGen').addEventListener('change', update);
 $('#saveBtn').onclick = saveDeal;
 
-/* off-the-top deduction — visible on the calculator, synced with Settings */
-const elDeduct = document.getElementById('inDeduct');
-function syncDeduct(){ elDeduct.value = (state.settings.deduct||0).toLocaleString('en-US'); }
-elDeduct.addEventListener('input', ()=>{
-  fmtInput(elDeduct);
-  state.settings.deduct = parseMoney(elDeduct.value);
-  save(); recalcDeals(); update(); renderDeals(); renderStats();
-});
-
 /* any rate/fee change re-figures every saved deal too */
 function settingsChanged(){
-  save(); recalcDeals(); syncDeduct(); update(); renderDeals(); renderStats();
+  save(); recalcDeals(); update(); renderDeals(); renderStats();
 }
 
 /* one-time migrations, re-figuring saved deals each time:
@@ -1096,7 +1074,6 @@ if((state.v||1) < 3){
   recalcDeals();
 }
 
-syncDeduct();
 renderPlanSel();
 renderPayBtns();
 update();
