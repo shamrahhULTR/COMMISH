@@ -5,8 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0E0D">
 <title>Commish · Know Your Number</title>
+<script>
+/* ENTRY GATE — the paywall is the front door. Runs before first paint so the
+   app never flashes to someone who hasn't told us who they are. */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    if(q.get('checkout') === 'success') return;            // returning from Stripe, let them in
+    if(localStorage.getItem('commish.signup')) return;      // already gave us name + email
+    var raw = localStorage.getItem('commish.v1');
+    if(raw && JSON.parse(raw).entitlement === 'paid') return; // existing subscriber
+    location.replace('paywall.html');
+  }catch(e){ /* if storage is blocked, fail open rather than trapping the rep */ }
+})();
+</script>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="%230C0E0D"/><text x="30" y="46" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="800" text-anchor="middle" fill="%23F5F5F3">$</text><circle cx="47" cy="15" r="7" fill="%239BE15D"/></svg>'>
 <link rel="apple-touch-icon" href="brand/commish-icon-192.png">
+<meta name="description" content="Every deal, figured instantly. Live pace and payout projections for closers.">
+<!-- Link previews need ABSOLUTE urls, relative paths are ignored by iMessage/Slack/etc. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Commish">
+<meta property="og:url" content="https://shamrahhultr.github.io/COMMISH/">
+<meta property="og:title" content="Commish · Know what you're owed">
+<meta property="og:description" content="Every deal, figured instantly. Live pace and payout projections for closers.">
+<meta property="og:image" content="https://shamrahhultr.github.io/COMMISH/brand/commish-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Commish · Know what you're owed">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Commish · Know what you're owed">
+<meta name="twitter:description" content="Every deal, figured instantly. Live pace and payout projections for closers.">
+<meta name="twitter:image" content="https://shamrahhultr.github.io/COMMISH/brand/commish-og.png">
+<meta name="apple-mobile-web-app-title" content="Commish">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">

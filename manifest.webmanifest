@@ -1,0 +1,16 @@
+{
+  "name": "Commish · Know what you're owed",
+  "short_name": "Commish",
+  "description": "Every deal, figured instantly. Live pace and payout projections for closers.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0C0E0D",
+  "theme_color": "#0C0E0D",
+  "icons": [
+    { "src": "brand/commish-icon-192.png",  "sizes": "192x192",   "type": "image/png" },
+    { "src": "brand/commish-icon-512.png",  "sizes": "512x512",   "type": "image/png" },
+    { "src": "brand/commish-icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

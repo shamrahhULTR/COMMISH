@@ -7,10 +7,25 @@
 <title>Commish · Members Only</title>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="%230C0E0D"/><text x="30" y="46" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="800" text-anchor="middle" fill="%23F5F5F3">$</text><circle cx="47" cy="15" r="7" fill="%239BE15D"/></svg>'>
 <link rel="apple-touch-icon" href="brand/commish-icon-192.png">
+<meta name="description" content="Every deal, figured instantly. Live pace and payout projections for closers.">
+<!-- Link previews need ABSOLUTE urls, relative paths are ignored by iMessage/Slack/etc. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Commish">
+<meta property="og:url" content="https://shamrahhultr.github.io/COMMISH/paywall.html">
 <meta property="og:title" content="Commish · Know what you're owed">
-<meta property="og:description" content="Commission tracking for people who close.">
-<meta property="og:image" content="brand/commish-icon-1024.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Every deal, figured instantly. Live pace and payout projections for closers.">
+<meta property="og:image" content="https://shamrahhultr.github.io/COMMISH/brand/commish-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Commish · Know what you're owed">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Commish · Know what you're owed">
+<meta name="twitter:description" content="Every deal, figured instantly. Live pace and payout projections for closers.">
+<meta name="twitter:image" content="https://shamrahhultr.github.io/COMMISH/brand/commish-og.png">
+<meta name="apple-mobile-web-app-title" content="Commish">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /* ============ COMMISH — brand family: near-black / paper / signature green ============ */
 :root{
@@ -472,7 +487,9 @@ async function startCheckout(btn){
     });
     const data = await res.json();
     if(data.url){ window.location.href = data.url; return; }
-    toast(data.error || 'Checkout isn’t connected yet. Add STRIPE_SECRET_KEY in Supabase.');
+    // never surface setup internals to a rep, keep it human
+    console.warn('Checkout error:', data.error || 'unknown');
+    toast('Checkout is briefly unavailable. Try again in a moment or email rj@whosystem.com.');
   }catch(e){
     toast('Couldn’t reach checkout. Try again in a moment.');
   }
@@ -518,6 +535,10 @@ function showFreeSignup(btn){
       // if the leads table doesn't have a name column yet, still capture the rest
       if(!res.ok) await post({ email, phone: phone||null, source:'paywall_free' });
     }catch(e){ /* still let them into the app even if capture fails */ }
+    // this is the key that opens the app, the entry gate in index.html checks for it
+    try{
+      localStorage.setItem('commish.signup', JSON.stringify({ name, email, phone: phone||null, ts:new Date().toISOString() }));
+    }catch(e){}
     toast('You’re in. Opening Commish…');
     setTimeout(()=>{ window.location.href = 'index.html'; }, 800);
   };
