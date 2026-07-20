@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Commish">
+  <rect width="512" height="512" rx="118" fill="#F5F5F3"/>
+  <text x="232" y="368" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="320" font-weight="700" text-anchor="middle" fill="#0C0E0D">$</text>
+  <circle cx="376" cy="136" r="52" fill="#5CA92E"/>
+</svg>

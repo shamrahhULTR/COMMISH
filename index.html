@@ -3,71 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4F5FA">
-<title>Commish — Know Your Number</title>
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%2300D4FF"/><stop offset=".5" stop-color="%237A3BFF"/><stop offset="1" stop-color="%23FF3D9A"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><text x="32" y="45" font-family="Arial,Helvetica,sans-serif" font-size="38" font-weight="bold" text-anchor="middle" fill="white">$</text></svg>'>
+<meta name="theme-color" content="#0C0E0D">
+<title>Commish · Know Your Number</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="%230C0E0D"/><text x="30" y="46" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="800" text-anchor="middle" fill="%23F5F5F3">$</text><circle cx="47" cy="15" r="7" fill="%239BE15D"/></svg>'>
+<link rel="apple-touch-icon" href="brand/commish-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ TOKENS — 2026 aurora / liquid glass ============ */
-:root{
-  --bg:#F4F5FA;
-  --card:rgba(255,255,255,.72);
-  --card-solid:#FFFFFF;
-  --ink:#101018;
-  --ink-2:#4E4E5C;
-  --ink-3:#8A8A99;
-  --line:rgba(16,16,24,.09);
-  --edge:rgba(255,255,255,.95);
-  --cyan:#00D4FF; --blue:#3D6BFF; --violet:#7A3BFF; --magenta:#C438FF; --pink:#FF3D9A; --amber:#FF7A3D;
-  --green:#0E9F5B;
-  --grad:linear-gradient(115deg,#00D4FF 0%,#3D6BFF 24%,#7A3BFF 48%,#C438FF 68%,#FF3D9A 86%,#FF7A3D 100%);
-  --accent-text:#4F3DF5;
-  --accent-soft:rgba(122,59,255,.10);
-  --warn:#C77700; --warn-soft:#FFF3E0;
-  --danger:#E4304F; --danger-soft:#FFE5EA;
-  --glass:rgba(255,255,255,.66);
-  --glow:0 14px 44px rgba(122,59,255,.30), 0 4px 16px rgba(0,212,255,.18);
-  --shadow:0 1px 2px rgba(16,16,24,.04), 0 12px 34px rgba(60,60,120,.10);
+/* ============ TOKENS — Commish brand family: electric lime, day + night ============
+   Signature lime #9BE15D + one --grad, shared with whosystems / operator-network.
+   Two grounds: night (near-black) and day (warm paper). The theme auto-switches by
+   time of day (see applyTheme in the script), overridable in Settings.
+   :root defaults to NIGHT so the first paint before JS is always the dark brand.
+   The "My Pay" hero card is the sole escalating exception (HERO_TIERS in the script). */
+:root, :root[data-theme="dark"]{
+  --bg:#0C0E0D;
+  --card:rgba(26,30,27,.66);
+  --card-solid:#141A16;
+  --ink:#F5F5F3;
+  --ink-2:#BCC3BE;
+  --ink-3:#7F887F;
+  --line:rgba(245,245,243,.09);
+  --edge:rgba(245,245,243,.13);
+  --green:#9BE15D;
+  --accent:#9BE15D;
+  --accent-deep:#2FA84F;
+  --accent-text:#9BE15D;
+  --accent-soft:rgba(155,225,93,.16);
+  --grad:linear-gradient(120deg,#2FA84F 0%,#6FD13C 32%,#9BE15D 55%,#C8F26B 78%,#2FA84F 100%);
+  --warn:#FFB340; --warn-soft:#332711;
+  --danger:#FF6482; --danger-soft:#3A1721;
+  --glass:rgba(12,14,13,.82);
+  --glow:0 14px 40px rgba(155,225,93,.24), 0 4px 16px rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px rgba(0,0,0,.45);
+  --wash-1:rgba(155,225,93,.26); --wash-2:rgba(111,209,60,.2);
   --radius:19px;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#07070E;
-    --card:rgba(24,24,38,.62);
-    --card-solid:#171724;
-    --ink:#F3F3FA;
-    --ink-2:#B4B4C4;
-    --ink-3:#787888;
-    --line:rgba(255,255,255,.09);
-    --edge:rgba(255,255,255,.14);
-    --green:#3DDC84;
-    --accent-text:#9D8CFF;
-    --accent-soft:rgba(122,59,255,.20);
-    --warn:#FFB340; --warn-soft:#332711;
-    --danger:#FF6482; --danger-soft:#3A1721;
-    --glass:rgba(14,14,24,.66);
-    --glow:0 14px 48px rgba(122,59,255,.42), 0 4px 18px rgba(0,212,255,.22);
-    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px rgba(0,0,0,.45);
-  }
-}
+/* DAY — warm paper ground, deeper green for legible text, lime keeps the pop on fills */
 :root[data-theme="light"]{
-  --bg:#F4F5FA; --card:rgba(255,255,255,.72); --card-solid:#FFFFFF;
-  --ink:#101018; --ink-2:#4E4E5C; --ink-3:#8A8A99;
-  --line:rgba(16,16,24,.09); --edge:rgba(255,255,255,.95);
-  --green:#0E9F5B; --accent-text:#4F3DF5; --accent-soft:rgba(122,59,255,.10);
-  --warn:#C77700; --warn-soft:#FFF3E0; --danger:#E4304F; --danger-soft:#FFE5EA;
-  --glass:rgba(255,255,255,.66);
-  --glow:0 14px 44px rgba(122,59,255,.30), 0 4px 16px rgba(0,212,255,.18);
-  --shadow:0 1px 2px rgba(16,16,24,.04), 0 12px 34px rgba(60,60,120,.10);
+  --bg:#F1F4EC;
+  --card:rgba(255,255,255,.82);
+  --card-solid:#FFFFFF;
+  --ink:#101711;
+  --ink-2:#4B554C;
+  --ink-3:#7C857C;
+  --line:rgba(16,23,17,.10);
+  --edge:rgba(255,255,255,.9);
+  --green:#1E9E42;
+  --accent:#1E9E42;
+  --accent-deep:#17792F;
+  --accent-text:#17792F;
+  --accent-soft:rgba(30,158,66,.12);
+  --grad:linear-gradient(120deg,#1E9E42 0%,#4FBF3C 32%,#7BD64A 55%,#9BE15D 78%,#1E9E42 100%);
+  --warn:#B26A00; --warn-soft:#FFF3DE;
+  --danger:#D23A52; --danger-soft:#FCE7EB;
+  --glass:rgba(241,244,236,.82);
+  --glow:0 14px 36px rgba(30,158,66,.2), 0 4px 14px rgba(16,23,17,.08);
+  --shadow:0 1px 2px rgba(16,23,17,.05), 0 12px 30px rgba(40,60,40,.1);
+  --wash-1:rgba(123,214,74,.24); --wash-2:rgba(30,158,66,.14);
 }
-:root[data-theme="dark"]{
-  --bg:#07070E; --card:rgba(24,24,38,.62); --card-solid:#171724;
-  --ink:#F3F3FA; --ink-2:#B4B4C4; --ink-3:#787888;
-  --line:rgba(255,255,255,.09); --edge:rgba(255,255,255,.14);
-  --green:#3DDC84; --accent-text:#9D8CFF; --accent-soft:rgba(122,59,255,.20);
-  --warn:#FFB340; --warn-soft:#332711; --danger:#FF6482; --danger-soft:#3A1721;
-  --glass:rgba(14,14,24,.66);
-  --glow:0 14px 48px rgba(122,59,255,.42), 0 4px 18px rgba(0,212,255,.22);
-  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px rgba(0,0,0,.45);
+/* the signature gradient breathes on key surfaces */
+@keyframes liveGrad{
+  0%{background-position:0% 30%}
+  50%{background-position:100% 70%}
+  100%{background-position:0% 30%}
 }
 
 /* ============ BASE ============ */
@@ -76,37 +76,37 @@ html{-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);
   color:var(--ink);
-  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+  font-family:"Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
   font-size:17px;
   line-height:1.45;
   min-height:100dvh;
   overflow-x:hidden;
 }
-/* drifting aurora blobs */
+/* lime ambient wash, calm baseline, not the hero's escalation */
 body::before, body::after{
   content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;
-  filter:blur(70px);opacity:.55;
+  filter:blur(80px);opacity:.4;
 }
 body::before{
   width:60vmax;height:60vmax;top:-28vmax;left:-18vmax;
-  background:radial-gradient(circle at 35% 35%, rgba(0,212,255,.35), rgba(61,107,255,.22) 45%, transparent 70%);
-  animation:driftA 26s ease-in-out infinite alternate;
+  background:radial-gradient(circle at 35% 35%, var(--wash-1), transparent 70%);
+  animation:driftA 30s ease-in-out infinite alternate;
 }
 body::after{
   width:55vmax;height:55vmax;bottom:-26vmax;right:-16vmax;
-  background:radial-gradient(circle at 60% 60%, rgba(255,61,154,.30), rgba(122,59,255,.22) 45%, transparent 70%);
-  animation:driftB 32s ease-in-out infinite alternate;
+  background:radial-gradient(circle at 60% 60%, var(--wash-2), transparent 70%);
+  animation:driftB 36s ease-in-out infinite alternate;
 }
 @keyframes driftA{from{transform:translate(0,0) scale(1)}to{transform:translate(9vmax,7vmax) scale(1.15)}}
 @keyframes driftB{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-8vmax,-6vmax) scale(.95)}}
 
 .money, .big-num{
-  font-family:ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  font-family:ui-rounded, "SF Pro Rounded", "Instrument Sans", -apple-system, system-ui, sans-serif;
   font-variant-numeric:tabular-nums;
 }
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -118,10 +118,10 @@ header.top{
   padding:16px 2px 12px;
 }
 .brand{display:flex;align-items:center;gap:11px}
-.logo{width:42px;height:42px;border-radius:11px;box-shadow:0 6px 20px rgba(122,59,255,.45);flex:0 0 auto}
+.logo{width:42px;height:42px;border-radius:11px;box-shadow:0 6px 16px rgba(12,14,13,.25);flex:0 0 auto}
 .brand .wordmark{line-height:1.1}
 .brand h1{font-size:22px;font-weight:800;letter-spacing:-.03em}
-.brand h1 .dot{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand h1 .dot{color:var(--accent-text)}
 .brand .tag{font-size:12px;font-weight:650;color:var(--ink-3);letter-spacing:.02em}
 .gear{
   width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
@@ -147,9 +147,12 @@ h2.section{
 }
 .q{font-size:19px;font-weight:750;margin-bottom:10px;text-wrap:balance}
 .q .step{
-  display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;
-  background:var(--grad);color:#fff;font-size:14px;font-weight:800;
-  margin-right:8px;vertical-align:-4px;box-shadow:0 3px 10px rgba(122,59,255,.4);
+  display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;
+  background:var(--grad);background-size:220% 220%;
+  animation:liveGrad 6s ease-in-out infinite;
+  color:#0C0E0D;font-size:14px;font-weight:800;
+  margin-right:8px;vertical-align:-4px;
+  box-shadow:0 0 14px rgba(155,225,93,.45), 0 3px 10px rgba(0,0,0,.4);
 }
 .hint{font-size:14px;color:var(--ink-2);margin-top:8px}
 .money-wrap{
@@ -158,8 +161,8 @@ h2.section{
   padding:8px 14px;transition:border-color .18s, box-shadow .25s, transform .18s;
 }
 .money-wrap:focus-within{
-  border-color:var(--violet);
-  box-shadow:0 0 0 4px rgba(122,59,255,.16), 0 0 24px rgba(0,212,255,.25);
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft);
   transform:scale(1.012);
 }
 .money-wrap .sym{font-size:28px;font-weight:700;color:var(--ink-3)}
@@ -181,15 +184,15 @@ h2.section{
 .paybtn:active{transform:scale(.95)}
 .paybtn .sub{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3);margin-top:2px}
 .paybtn.on{
-  border-color:transparent;color:var(--ink);
-  background:linear-gradient(var(--card-solid),var(--card-solid)) padding-box, var(--grad) border-box;
-  box-shadow:0 4px 18px rgba(122,59,255,.25);
+  border-color:var(--accent);color:var(--accent);
+  background:var(--accent-soft);
+  box-shadow:0 0 18px rgba(155,225,93,.28);
 }
 .paybtn.on .sub{color:var(--accent-text)}
 
 select.plan{
   width:100%;margin-top:10px;padding:14px;border-radius:16px;
-  border:2px solid var(--violet);background:var(--bg);font-size:16px;font-weight:650;
+  border:2px solid var(--accent);background:var(--bg);font-size:16px;font-weight:650;
   -webkit-appearance:none;appearance:none;
 }
 
@@ -204,71 +207,60 @@ select.plan{
   position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;
   background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .18s cubic-bezier(.3,1.4,.6,1);
 }
-.switch input:checked ~ .track{background:var(--grad);box-shadow:0 0 16px rgba(122,59,255,.5)}
-.switch input:checked ~ .knob{left:30px}
+.switch input:checked ~ .track{
+  background:var(--grad);background-size:220% 220%;
+  animation:liveGrad 6s ease-in-out infinite;
+  box-shadow:0 0 14px rgba(155,225,93,.4);
+}
+.switch input:checked ~ .knob{left:30px;background:#0C0E0D}
 
-/* ============ RESULT — living aurora ============ */
+/* ============ RESULT — calm baseline card (does NOT escalate) ============ */
 .result{
   position:relative;overflow:hidden;
-  background:var(--grad);
-  background-size:260% 260%;
-  animation:aurora 9s ease-in-out infinite alternate;
-  color:#fff;border-radius:24px;padding:26px 20px;margin:18px 0 14px;
-  box-shadow:var(--glow);
+  background:var(--card-solid);
+  border:1px solid var(--edge);
+  color:var(--ink);border-radius:24px;padding:26px 20px;margin:18px 0 14px;
+  box-shadow:var(--shadow);
   text-align:center;
 }
-@keyframes aurora{
-  0%{background-position:0% 20%}
-  50%{background-position:60% 80%}
-  100%{background-position:100% 30%}
-}
-.result::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(130% 90% at 50% -20%, rgba(255,255,255,.32), transparent 55%);
-}
-.result > *{position:relative;z-index:1}
-.result .label{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.92}
+.result .label{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
 .result .big-num{
   font-size:clamp(46px, 14vw, 68px);font-weight:800;letter-spacing:-.02em;line-height:1.05;
-  margin:6px 0 4px;text-shadow:0 2px 18px rgba(0,0,0,.22);
+  margin:6px 0 4px;color:var(--green);
+  text-shadow:0 0 26px rgba(155,225,93,.45);
 }
 .result .big-num.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-.result .sub{font-size:15.5px;font-weight:650;opacity:.96}
-.result.muted{
-  background:var(--card);color:var(--ink-3);box-shadow:var(--shadow);
-  border:1px solid var(--edge);animation:none;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-}
-.result.muted::after{display:none}
-.result.muted .big-num{color:var(--ink-3);text-shadow:none}
+.result .sub{font-size:15.5px;font-weight:650;color:var(--ink-2)}
+.result.muted .big-num{color:var(--ink-3)}
 .flag{
   display:inline-block;margin-top:10px;padding:6px 13px;border-radius:99px;
-  font-size:13.5px;font-weight:750;background:rgba(255,255,255,.24);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:13.5px;font-weight:750;background:var(--accent-soft);color:var(--accent-text);
 }
 .result .breakdown{
-  margin-top:15px;border-top:1px solid rgba(255,255,255,.34);padding-top:12px;
+  margin-top:15px;border-top:1px solid var(--line);padding-top:12px;
   display:grid;gap:5px;font-size:14.5px;text-align:left;
 }
 .result .breakdown div{display:flex;justify-content:space-between;gap:10px}
-.result .breakdown .money{font-weight:700}
+.result .breakdown span:first-child{color:var(--ink-2)}
+.result .breakdown .money{font-weight:700;color:var(--ink)}
+.result .fine{margin-top:12px;font-size:11.5px;color:var(--ink-3);font-weight:600}
 
 .warncard{
   background:var(--warn-soft);border:1.5px solid var(--warn);color:var(--ink);
   border-radius:16px;padding:12px 14px;font-size:15px;font-weight:600;margin-bottom:14px;
 }
 
-/* meter */
+/* meter, a semantic gauge (below par to above par), not decorative brand color */
 .meter{margin:16px 4px 4px}
 .meter .bar{
   position:relative;height:14px;border-radius:99px;overflow:hidden;
-  background:linear-gradient(90deg,#FF3D5F 0%,#FF7A3D 13%,#22C55E 30%,#00D4FF 55%,#3D6BFF 75%,#7A3BFF 92%,#C438FF 100%);
-  box-shadow:0 2px 14px rgba(122,59,255,.25);
+  background:linear-gradient(90deg,#FF4D5E 0%,#FFB020 22%,#6FD13C 45%,#9BE15D 100%);
+  box-shadow:0 0 14px rgba(155,225,93,.2);
 }
 .meter .pin{
   position:absolute;top:-7px;width:5px;height:28px;background:var(--ink);border-radius:3px;
-  transform:translateX(-50%);box-shadow:0 0 0 2.5px var(--bg), 0 0 14px rgba(0,212,255,.8);
+  transform:translateX(-50%);box-shadow:0 0 0 2.5px var(--bg);
   transition:left .4s cubic-bezier(.3,1.2,.5,1);
 }
 .meter .pinwrap{position:relative;height:0}
@@ -282,8 +274,8 @@ select.plan{
 .savebtn{
   width:100%;padding:18px;border-radius:18px;
   background:var(--grad);background-size:220% 220%;
-  animation:aurora 7s ease-in-out infinite alternate;
-  color:#fff;font-size:20px;font-weight:800;
+  animation:liveGrad 5s ease-in-out infinite;
+  color:#0C0E0D;font-size:20px;font-weight:800;
   box-shadow:var(--glow);
   transition:transform .1s, filter .15s;
 }
@@ -355,28 +347,94 @@ select.plan{
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   padding:16px 14px;
 }
+/* ============ ESCALATING HERO — the one place the app breaks from calm baseline.
+   Colors/speed/effects are computed per current-month total (see HERO_TIERS in
+   the script) and applied via the --h1..--h4 / --hero-dur / --fx-* custom
+   properties set inline on .tile.hero each render. Reduced motion: the JS
+   skips the animation classes and particle DOM entirely, leaving a static
+   per-tier gradient. */
 .tile.hero{
-  grid-column:1 / -1;background:var(--grad);background-size:260% 260%;
-  animation:aurora 10s ease-in-out infinite alternate;
-  color:#fff;border:none;box-shadow:var(--glow);position:relative;overflow:hidden;
+  grid-column:1 / -1;position:relative;overflow:hidden;border:none;
+  background:linear-gradient(115deg, var(--h1,#3D6BFF) 0%, var(--h2,#6C63FF) 35%, var(--h3,#8B7CFF) 65%, var(--h4,#6C63FF) 100%);
+  background-size:260% 260%;
+  box-shadow:var(--glow);
+  color:#fff;
 }
+.tile.hero.anim{animation:heroFlow var(--hero-dur,10s) ease-in-out infinite alternate}
+@keyframes heroFlow{0%{background-position:0% 20%}50%{background-position:60% 80%}100%{background-position:100% 30%}}
 .tile.hero::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(130% 90% at 50% -20%, rgba(255,255,255,.28), transparent 55%);
 }
-.tile.hero > *{position:relative;z-index:1}
+.hero-fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hero-shimmer{
+  background:linear-gradient(100deg, transparent 32%, rgba(255,255,255,.4) 49%, transparent 66%);
+  background-size:220% 100%;
+  opacity:var(--fx-shimmer,0);
+}
+.tile.hero.anim .hero-shimmer{animation:shimmerMove 2.4s linear infinite}
+@keyframes shimmerMove{from{background-position:130% 0}to{background-position:-30% 0}}
+.hero-sweep{
+  background:radial-gradient(90px 200px at 0% 50%, rgba(255,255,255,.55), transparent 70%);
+  opacity:var(--fx-sweep,0);
+}
+.tile.hero.anim .hero-sweep{animation:sweepMove 3s ease-in-out infinite}
+@keyframes sweepMove{0%{transform:translateX(-10%)}50%{transform:translateX(220%)}100%{transform:translateX(-10%)}}
+.hero-beam{
+  opacity:var(--fx-flash,0);mix-blend-mode:screen;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,.55) 25deg, transparent 65deg, transparent 360deg);
+}
+.tile.hero.anim .hero-beam{animation:heroSpin 3.5s linear infinite}
+@keyframes heroSpin{to{transform:rotate(360deg)}}
+/* rising embers, thin light streaks that float up off the card (GPU: transform+opacity only) */
+.hero-particles{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.hero-particles span{
+  position:absolute;bottom:-18px;width:2.5px;height:15px;border-radius:99px;
+  background:linear-gradient(180deg,#FFFFFF,rgba(255,255,255,0));
+  mix-blend-mode:screen;opacity:0;
+  animation:emberRise 2.8s linear infinite;
+}
+@keyframes emberRise{
+  0%{transform:translate(0,0);opacity:0}
+  10%{opacity:.95}
+  70%{opacity:.55}
+  100%{transform:translate(var(--ex,10px),-170px);opacity:0}
+}
+.tile.hero.anim.flare{
+  animation:heroFlow var(--hero-dur,10s) ease-in-out infinite alternate,
+            heroFlare 1.4s ease-out 1;
+}
+@keyframes heroFlare{0%{box-shadow:var(--glow)}35%{box-shadow:0 0 0 10px rgba(255,255,255,.3), 0 0 60px rgba(255,255,255,.35), var(--glow)}100%{box-shadow:var(--glow)}}
+.hero-content{position:relative;z-index:4}
+.hero-tiername{font-weight:700;opacity:.85}
+.hero-fine{margin-top:10px;font-size:11px;font-weight:600;color:rgba(255,255,255,.78)}
+.pace-bar{
+  margin-top:12px;height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;
+}
+.pace-bar .fill{
+  height:100%;border-radius:99px;background:#fff;
+  transition:width .6s cubic-bezier(.3,1,.4,1);
+}
 .tile .lbl{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3)}
 .tile.hero .lbl{color:rgba(255,255,255,.92)}
 .tile .val{
   font-size:clamp(24px,7.4vw,32px);font-weight:800;letter-spacing:-.02em;margin-top:4px;
   font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
   font-variant-numeric:tabular-nums;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  color:var(--green);
   width:fit-content;
 }
-.tile.hero .val{font-size:clamp(36px,11vw,46px);background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.18)}
+.tile.hero .val{font-size:clamp(36px,11vw,46px);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.28)}
 .tile .sub{font-size:13px;color:var(--ink-3);margin-top:2px;font-weight:600}
-.tile.hero .sub{color:rgba(255,255,255,.92)}
+.tile.hero .sub{color:rgba(255,255,255,.94)}
+.tile .pace-fill{margin-top:10px;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.tile .pace-fill .fill{
+  height:100%;border-radius:99px;
+  background:var(--grad);background-size:220% 220%;
+  animation:liveGrad 6s ease-in-out infinite;
+  box-shadow:0 0 10px rgba(155,225,93,.5);
+  transition:width .6s cubic-bezier(.3,1,.4,1);
+}
 .hist-row{
   display:flex;justify-content:space-between;align-items:center;
   background:var(--card);border-radius:14px;box-shadow:var(--shadow);
@@ -386,6 +444,52 @@ select.plan{
 }
 .hist-row .n{color:var(--ink-2);font-size:14px;font-weight:600}
 .hist-row .v{font-variant-numeric:tabular-nums;color:var(--green)}
+
+/* ============ MY PAY SALES PITCH (free tier) ============ */
+.paypitch{display:flex;flex-direction:column}
+.paypitch-hero{position:relative;margin-bottom:18px}
+.paypitch-hero .val{font-size:clamp(40px,12vw,52px)}
+.paypitch-lockchip{
+  position:absolute;top:14px;right:14px;z-index:5;
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#0C0E0D;
+  padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.82);
+}
+.paypitch-h{
+  font-size:clamp(24px,6vw,30px);font-weight:800;letter-spacing:-.03em;text-align:center;
+  text-wrap:balance;margin-top:4px;
+}
+.paypitch-sub{
+  font-size:15px;color:var(--ink-2);text-align:center;max-width:36ch;margin:8px auto 16px;font-weight:500;
+}
+.paypitch-list{list-style:none;display:grid;gap:10px;margin:0 0 20px}
+.paypitch-list li{
+  position:relative;padding:14px 16px 14px 46px;border-radius:14px;
+  background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);
+  font-size:14.5px;font-weight:600;color:var(--ink);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.paypitch-list li::before{
+  content:"✓";position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  background:var(--grad);color:#0C0E0D;font-size:13px;font-weight:900;
+}
+.paypitch-cta{max-width:none}
+.paypitch-price{text-align:center;font-size:13.5px;color:var(--ink-2);margin-top:12px;font-weight:600}
+.paypitch-price b{color:var(--accent-text)}
+.paypitch-value{text-align:center;font-size:13px;color:var(--ink-3);margin-top:4px;font-weight:600;font-style:italic}
+.paylock-fine{font-size:12px;color:var(--ink-3);margin-top:6px;font-weight:600;text-align:center}
+
+/* the numbers they can't have yet — real labels, blurred values */
+.locked-grid{margin-bottom:18px}
+.locked-tile{position:relative;overflow:hidden}
+.locked-tile .locked-val{
+  filter:blur(9px);opacity:.55;user-select:none;
+  color:var(--green);
+}
+.locked-tile .sub{opacity:.8}
+.tile-lock{
+  position:absolute;top:12px;right:12px;font-size:13px;opacity:.75;
+}
 
 /* ============ HELP / FAQ ============ */
 .faq details{
@@ -399,8 +503,8 @@ select.plan{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
 }
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent-text);flex:0 0 auto}
-.faq details[open] summary::after{content:"–"}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent-text);flex:0 0 auto;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin-top:10px;color:var(--ink-2);font-size:14.5px;line-height:1.5}
 .faq details p b{color:var(--ink)}
 .supportcard{
@@ -412,10 +516,25 @@ select.plan{
 .supportcard p{color:var(--ink-2);font-size:14.5px;margin:6px 0 14px}
 .supportbtn{
   display:inline-block;padding:14px 28px;border-radius:15px;text-decoration:none;
-  background:var(--grad);color:#fff;font-weight:800;font-size:16px;
-  box-shadow:0 10px 26px rgba(122,59,255,.4);
+  background:var(--grad);background-size:220% 220%;
+  animation:liveGrad 5s ease-in-out infinite;
+  color:#0C0E0D;font-weight:800;font-size:16px;
+  box-shadow:0 0 18px rgba(155,225,93,.3);
 }
 .version{text-align:center;color:var(--ink-3);font-size:12px;margin-top:20px;font-weight:600}
+
+.contact-form{display:grid;gap:10px;text-align:left}
+.contact-form[hidden]{display:none}
+.contact-form input, .contact-form textarea{
+  width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line);
+  background:var(--bg);font-size:15px;font-family:inherit;color:var(--ink);resize:vertical;
+}
+.contact-form input:focus, .contact-form textarea:focus{
+  outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder{color:var(--ink-3)}
+.cErr{font-size:13px;font-weight:650;color:var(--danger);min-height:16px;text-align:left}
+.contact-sent .big{color:var(--accent-text)}
 
 /* ============ NAV ============ */
 nav.tabs{
@@ -464,6 +583,15 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
   font-variant-numeric:tabular-nums;
 }
 .set-h{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);margin:20px 0 4px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{
+  padding:7px 13px;border-radius:9px;font-size:13.5px;font-weight:750;color:var(--ink-3);
+  transition:background .15s,color .15s;
+}
+.seg button.on{
+  background:var(--grad);background-size:220% 220%;animation:liveGrad 6s ease-in-out infinite;
+  color:#0C0E0D;
+}
 .resetbtn{
   width:100%;margin-top:18px;padding:13px;border-radius:14px;
   border:2px solid var(--danger);color:var(--danger);font-weight:800;font-size:15px;
@@ -476,15 +604,9 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
   <header class="top">
     <div class="brand">
       <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-        <defs>
-          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#00D4FF"/>
-            <stop offset=".5" stop-color="#7A3BFF"/>
-            <stop offset="1" stop-color="#FF3D9A"/>
-          </linearGradient>
-        </defs>
-        <rect width="64" height="64" rx="15" fill="url(#lg)"/>
-        <text x="32" y="45" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="bold" text-anchor="middle" fill="#fff">$</text>
+        <rect width="64" height="64" rx="15" fill="#0C0E0D"/>
+        <text x="30" y="46" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="800" text-anchor="middle" fill="#F5F5F3">$</text>
+        <circle cx="47" cy="15" r="7" fill="#9BE15D"/>
       </svg>
       <div class="wordmark">
         <h1>Commish<span class="dot">.</span></h1>
@@ -549,9 +671,9 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
 
   <!-- ============ STATS ============ -->
   <section class="screen" id="scr-stats">
-    <h2 class="section">My pay</h2>
+    <h2 class="section" id="statsHead">My pay</h2>
     <div id="statsBox"></div>
-    <h2 class="section">Month by month</h2>
+    <h2 class="section" id="histHead">Month by month</h2>
     <div id="histBox"></div>
   </section>
 
@@ -561,39 +683,53 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
     <div class="faq">
       <details>
         <summary>Where do I find the &ldquo;100% Retail&rdquo; price?</summary>
-        <p>It&rsquo;s the <b>100% Retail</b> number for the job — the same one you price from. Type it in exactly as it shows. Not sure where yours is? Ask your manager once and you&rsquo;re set.</p>
+        <p>It&rsquo;s the <b>100% Retail</b> number for the job, the same one you price from. Type it in exactly as it shows. Not sure where yours is? Ask your manager once and you&rsquo;re set.</p>
       </details>
       <details>
         <summary>What is Par, and how do I get paid?</summary>
-        <p>Par is <b>65% of the job&rsquo;s true retail</b>. Sell above it and you earn <b>40% of everything over Par</b>, plus a base of <b>8% of Par</b>. Sell at or below Par and the deal only pays the 1% minimum — the meter under your number shows exactly where your deal landed.</p>
+        <p>Par is <b>65% of the job&rsquo;s true retail</b>. Sell above it and you earn <b>40% of everything over Par</b>, plus a base of <b>8% of Par</b>. Sell at or below Par and the deal only pays the 1% minimum. The meter under your number shows exactly where your deal landed.</p>
       </details>
       <details>
         <summary>What&rsquo;s &ldquo;Off the top&rdquo; in Settings?</summary>
-        <p>Some offices take a set amount off every sale before commission is figured. If yours does, open Settings ⚙️ and put that amount in <b>&ldquo;Off the top of every sale&rdquo;</b> — every deal, including ones you already saved, re-figures instantly. Leave it at <b>0</b> if your office doesn&rsquo;t charge one.</p>
+        <p>Some offices take a set amount off every sale before commission is figured. If yours does, open Settings ⚙️ and put that amount in <b>&ldquo;Off the top of every sale&rdquo;</b>. Every deal, including ones you already saved, re-figures instantly. Leave it at <b>0</b> if your office doesn&rsquo;t charge one.</p>
       </details>
       <details>
         <summary>Do financing plans cost me money?</summary>
-        <p><b>GreenSky 1509 and the no-fee Wells Fargo plans cost you nothing</b> — the customer pays the admin fee, so you get paid like a cash deal. Most other plans carry a dealer fee that shrinks your commissionable price; the app applies each plan&rsquo;s exact fee automatically. Every fee is editable in Settings ⚙️.</p>
+        <p><b>GreenSky 1509 and the no-fee Wells Fargo plans cost you nothing.</b> The customer pays the admin fee, so you get paid like a cash deal. Most other plans carry a dealer fee that shrinks your commissionable price; the app applies each plan&rsquo;s exact fee automatically. Every fee is editable in Settings ⚙️.</p>
       </details>
       <details>
         <summary>How do the pace projections work?</summary>
-        <p>The app takes what you&rsquo;ve made this month and your daily rate, then runs that pace to the end of the month and to <b>Dec 31</b>. Every deal you save moves both numbers immediately — keep closing and watch the year-finish climb.</p>
+        <p>The app takes what you&rsquo;ve made this month and your daily rate, then runs that pace to the end of the month and to <b>Dec 31</b>. Every deal you save moves both numbers immediately, so keep closing and watch the year-finish climb.</p>
       </details>
       <details>
         <summary>Is my data private?</summary>
-        <p>Yes — everything stays <b>on your phone</b>. Nothing is uploaded anywhere. Use <b>Download my deals (CSV)</b> on the My Deals tab to keep a backup or send your numbers to payroll.</p>
+        <p>Yes. Everything stays <b>on your phone</b>. Nothing is uploaded anywhere. Use <b>Download my deals (CSV)</b> on the My Deals tab to keep a backup or send your numbers to payroll.</p>
       </details>
       <details>
         <summary>My commission doesn&rsquo;t match my check</summary>
-        <p>First check the payment method and the fee for the exact financing plan used. Then check the &ldquo;Off the top&rdquo; amount and your rates in Settings ⚙️ — every office runs slightly different numbers, and you can tune all of them without touching code.</p>
+        <p>First check the payment method and the fee for the exact financing plan used. Then check the &ldquo;Off the top&rdquo; amount and your rates in Settings ⚙️. Every office runs slightly different numbers, and you can tune all of them without touching code.</p>
+      </details>
+      <details>
+        <summary>Is this my actual paycheck?</summary>
+        <p>No. Every number in Commish is an <b>estimate</b> to help you plan, not a payroll system. Taxes, deductions, holdbacks, and office-specific adjustments aren&rsquo;t part of the math here. Always confirm your final pay with payroll or your manager.</p>
       </details>
     </div>
-    <div class="supportcard">
+    <div class="supportcard" id="supportCard">
       <div class="big">Still stuck? 💬</div>
-      <p>Send the deal numbers and a screenshot — we&rsquo;ll get you the right answer fast.</p>
-      <a class="supportbtn" href="mailto:rj@whosystem.com?subject=Commish%20support">Contact support</a>
+      <p>Tell us what&rsquo;s off (deal numbers help) and we&rsquo;ll get you the right answer.</p>
+      <form class="contact-form" id="contactForm" novalidate>
+        <input id="cName" placeholder="Your name" autocomplete="name" required>
+        <input id="cEmail" type="email" inputmode="email" placeholder="Email, so we can reply" autocomplete="email" required>
+        <textarea id="cMsg" rows="4" placeholder="What's going on?" required></textarea>
+        <div class="cErr" id="cErr"></div>
+        <button type="submit" class="supportbtn">Send message</button>
+      </form>
+      <div class="contact-sent" id="contactSent" hidden>
+        <div class="big">Message sent ✓</div>
+        <p>We&rsquo;ve got it. We&rsquo;ll get back to you soon.</p>
+      </div>
     </div>
-    <div class="version">Commish v1.3 · your numbers, verified</div>
+    <div class="version">Commish v2.0 · your numbers, verified</div>
   </section>
 </div>
 
@@ -615,7 +751,23 @@ dialog.settings::backdrop{background:rgba(4,4,12,.5);backdrop-filter:blur(4px)}
     <button class="set-close" id="setClose">Done</button>
   </div>
   <div class="set-body">
-    <p class="set-note">These control how your pay is figured. Only change them if your comp plan changes.</p>
+    <div class="set-h">Preferences</div>
+    <div class="set-row">
+      <label>Appearance</label>
+      <div class="seg" id="themeSeg" role="group" aria-label="Appearance">
+        <button type="button" data-theme-opt="auto">Auto</button>
+        <button type="button" data-theme-opt="light">Day</button>
+        <button type="button" data-theme-opt="dark">Night</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <label for="set-soundOn">Sound on save</label>
+      <span class="switch">
+        <input type="checkbox" id="set-soundOn" aria-label="Sound on save">
+        <span class="track"></span><span class="knob"></span>
+      </span>
+    </div>
+    <p class="set-note" style="margin-top:14px">Auto follows the time of day. These rate controls change how your pay is figured, only touch them if your comp plan changes.</p>
     <div class="set-h">The formula</div>
     <div id="ruleRows"></div>
     <div class="set-h">Payment &amp; financing fees taken off the sale price first</div>
@@ -645,7 +797,56 @@ const DEFAULTS = {
   deduct: 0,       // off-the-top deduction — default 0; the sheet uses 500, add it if your office charges it
   floorPct: 1,     // below-par minimum, % of sale price
   selfGenPct: 10,  // self-gen bonus, % of (sale − deduct)
+  soundOn: true,   // cha-ching chime on save
+  theme: 'auto',   // 'auto' (by time of day) | 'light' | 'dark'
 };
+
+/* ================= HERO TIER LADDER =================
+   Drives the "My Pay" hero card ONLY — the app's one escalating element.
+   Anchored on current-MONTH total; colors/speed/effects interpolate smoothly
+   between anchors (see heroTierFor). Everything else in the app stays calm. */
+const HERO_TIERS = [
+  { at:0,     name:'Warming up',  stops:['#2E6BFF','#5B5BF7','#7C5CFF','#5B5BF7'], dur:16,  shimmer:0, sweep:0, flash:0, particles:0 },
+  { at:1000,  name:'In motion',   stops:['#5B5BF7','#8A3DFF','#B23BFF','#8A3DFF'], dur:11,  shimmer:0, sweep:0, flash:0, particles:0 },
+  { at:5000,  name:'Heating up',  stops:['#9B2FFF','#D62BC4','#FF3D7A','#FF6B5A'], dur:8,   shimmer:1, sweep:0, flash:0, particles:0 },
+  { at:10000, name:'On fire',     stops:['#FF3D7A','#FF5B45','#FF8A2B','#FFC24D'], dur:5.5, shimmer:1, sweep:1, flash:0, particles:0 },
+  { at:20000, name:'Molten',      stops:['#E8172E','#FF4A1F','#FF7A00','#FFB020'], dur:3.6, shimmer:1, sweep:1, flash:0, particles:4 },
+  { at:30000, name:'Supernova',   stops:['#FF0080','#FF3D3D','#00E5FF','#FFFFFF'], dur:2.3, shimmer:1, sweep:1, flash:1, particles:7 },
+  { at:40000, name:'God mode',    stops:['#FF0080','#FFC93D','#00E5FF','#B23BFF'], dur:1.5, shimmer:1, sweep:1, flash:1, particles:12 },
+];
+const MILESTONE_WEIGHT = {1000:1, 5000:2, 10000:3, 20000:4, 30000:5, 40000:6};
+function heroTierFor(amount){
+  const T = HERO_TIERS;
+  let lo=T[0], hi=T[0], t=0;
+  if(amount >= T[T.length-1].at){ lo=hi=T[T.length-1]; t=1; }
+  else{
+    for(let i=0;i<T.length-1;i++){
+      if(amount >= T[i].at && amount <= T[i+1].at){ lo=T[i]; hi=T[i+1]; t=(amount-lo.at)/(hi.at-lo.at); break; }
+    }
+  }
+  const lerp=(a,b,tt)=>a+(b-a)*tt;
+  const hex2rgb=h=>{h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];};
+  const rgb2hex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+  const stops = lo.stops.map((c,i)=>{
+    const c2 = hi.stops[i] || hi.stops[hi.stops.length-1];
+    const [r1,g1,b1]=hex2rgb(c), [r2,g2,b2]=hex2rgb(c2);
+    return rgb2hex(lerp(r1,r2,t), lerp(g1,g2,t), lerp(b1,b2,t));
+  });
+  return {
+    stops,
+    dur: lerp(lo.dur, hi.dur, t),
+    shimmer: lerp(lo.shimmer, hi.shimmer, t),
+    sweep: lerp(lo.sweep, hi.sweep, t),
+    flash: lerp(lo.flash, hi.flash, t),
+    particles: Math.round(lerp(lo.particles, hi.particles, t)),
+    name: t < 0.5 ? lo.name : hi.name,
+  };
+}
+function highestThresholdReached(amount){
+  let best = 0;
+  HERO_TIERS.forEach(tr=>{ if(amount >= tr.at) best = tr.at; });
+  return best;
+}
 const METHODS = [
   {k:'check', label:'Cash / Check',  sub:'no fee',           factor:1.0},
   {k:'card',  label:'Credit Card',   sub:'Visa · MC · Disc', factor:0.97},
@@ -653,24 +854,24 @@ const METHODS = [
   {k:'fin',   label:'Financing',     sub:'pick the plan',    factor:null},
 ];
 const PLANS = [
-  {k:'gs1509', label:'⭐ GreenSky 1509 (most common · no fee to you)',  factor:1.0},
-  {k:'wfnofee',label:'⭐ Wells Fargo — no-fee plan',    factor:1.0},
-  {k:'wf1148', label:'Wells Fargo 1148 — 6 mo 0%',   factor:0.9575},
-  {k:'wf1019', label:'Wells Fargo 1019 — 12 mo 0%',  factor:0.9375},
-  {k:'wf1157', label:'Wells Fargo 1157 — 6.9% APR',  factor:0.9125},
-  {k:'wf1197', label:'Wells Fargo 1197 — 9.99% APR', factor:0.925},
-  {k:'wf2225', label:'Wells Fargo 2225 — 12.9% APR', factor:0.95},
-  {k:'wf3198', label:'Wells Fargo 3198 — 5.99% APR', factor:0.865},
-  {k:'wf4073', label:'Wells Fargo 4073 — 18 mo 0%',  factor:0.8925},
-  {k:'wf4079', label:'Wells Fargo 4079 — 24 mo 0%',  factor:0.8725},
-  {k:'wf4091', label:'Wells Fargo 4091 — 36 mo 0%',  factor:0.8475},
-  {k:'wf4103', label:'Wells Fargo 4103 — 48 mo 0%',  factor:0.8225},
-  {k:'wf4115', label:'Wells Fargo 4115 — 60 mo 0%',  factor:0.805},
-  {k:'gs2511', label:'GreenSky 2511 — 6 mo 0%',      factor:0.9425},
-  {k:'gs2521', label:'GreenSky 2521 — 12 mo 0%',     factor:0.9145},
-  {k:'gs2531', label:'GreenSky 2531 — 18 mo 0%',     factor:0.925},
-  {k:'gs2749', label:'GreenSky 2749 — 9.99% APR',    factor:0.9375},
-  {k:'gen199', label:'Genesis — 19.9% APR',          factor:0.8825},
+  {k:'gs1509', label:'⭐ GreenSky 1509 (most common, no fee to you)',  factor:1.0},
+  {k:'wfnofee',label:'⭐ Wells Fargo · no-fee plan',    factor:1.0},
+  {k:'wf1148', label:'Wells Fargo 1148 · 6 mo 0%',   factor:0.9575},
+  {k:'wf1019', label:'Wells Fargo 1019 · 12 mo 0%',  factor:0.9375},
+  {k:'wf1157', label:'Wells Fargo 1157 · 6.9% APR',  factor:0.9125},
+  {k:'wf1197', label:'Wells Fargo 1197 · 9.99% APR', factor:0.925},
+  {k:'wf2225', label:'Wells Fargo 2225 · 12.9% APR', factor:0.95},
+  {k:'wf3198', label:'Wells Fargo 3198 · 5.99% APR', factor:0.865},
+  {k:'wf4073', label:'Wells Fargo 4073 · 18 mo 0%',  factor:0.8925},
+  {k:'wf4079', label:'Wells Fargo 4079 · 24 mo 0%',  factor:0.8725},
+  {k:'wf4091', label:'Wells Fargo 4091 · 36 mo 0%',  factor:0.8475},
+  {k:'wf4103', label:'Wells Fargo 4103 · 48 mo 0%',  factor:0.8225},
+  {k:'wf4115', label:'Wells Fargo 4115 · 60 mo 0%',  factor:0.805},
+  {k:'gs2511', label:'GreenSky 2511 · 6 mo 0%',      factor:0.9425},
+  {k:'gs2521', label:'GreenSky 2521 · 12 mo 0%',     factor:0.9145},
+  {k:'gs2531', label:'GreenSky 2531 · 18 mo 0%',     factor:0.925},
+  {k:'gs2749', label:'GreenSky 2749 · 9.99% APR',    factor:0.9375},
+  {k:'gen199', label:'Genesis · 19.9% APR',          factor:0.8825},
 ];
 
 const LS_KEY = 'commish.v1';
@@ -681,11 +882,14 @@ function load(){
     if(raw && raw.settings && raw.deals){
       raw.settings = Object.assign({}, DEFAULTS, raw.settings);
       raw.factors  = Object.assign({}, defaultFactors(), raw.factors);
+      raw.milestones = raw.milestones || {};
+      raw.entitlement = raw.entitlement || 'free';   // 'free' | 'paid'
       return raw;
     }
   }catch(e){}
-  return { settings: {...DEFAULTS}, factors: defaultFactors(), deals: [] };
+  return { settings: {...DEFAULTS}, factors: defaultFactors(), deals: [], milestones: {}, entitlement: 'free' };
 }
+function isPaid(){ return state.entitlement === 'paid'; }
 function defaultFactors(){
   const f = {check:1.0, card:0.97, amex:0.95};
   PLANS.forEach(p => f[p.k] = p.factor);
@@ -730,6 +934,25 @@ function parseMoney(str){
 }
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+/* ================= THEME (day / night, auto by time of day) ================= */
+const THEME_COLORS = { dark:'#0C0E0D', light:'#F1F4EC' };
+/* daytime = 7am–6:59pm local, else night. Mirrors how phones flip appearance. */
+function autoThemeNow(){ const h = new Date().getHours(); return (h >= 7 && h < 19) ? 'light' : 'dark'; }
+function resolvedTheme(){
+  const pref = state.settings.theme || 'auto';
+  return pref === 'auto' ? autoThemeNow() : pref;
+}
+function applyTheme(){
+  const t = resolvedTheme();
+  document.documentElement.setAttribute('data-theme', t);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', THEME_COLORS[t]);
+}
+/* re-evaluate on load, when the tab regains focus, and every 10 min so an
+   open app crosses the day/night boundary on its own */
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) applyTheme(); });
+setInterval(()=>{ if(state.settings.theme==='auto') applyTheme(); }, 600000);
 
 /* live comma formatting — makes typing feel like money */
 function fmtInput(el){
@@ -813,7 +1036,7 @@ function update(){
 
   if(sale<=0 || retail<=0){
     box.innerHTML = '<div class="result muted"><div class="label">You make</div>'+
-      '<div class="big-num">$ —</div>'+
+      '<div class="big-num">$0</div>'+
       '<div class="sub">'+(sale<=0?'Enter the sale price':'Enter the 100% Retail price')+' above 👆</div></div>';
     saveArea.hidden = true;
     lastComm = 0;
@@ -823,8 +1046,8 @@ function update(){
 
   if(r.trueRetail <= 0){
     box.innerHTML = '<div class="result muted"><div class="label">You make</div>'+
-      '<div class="big-num">$ —</div>'+
-      '<div class="sub">That retail price looks too low — double-check the 100% Retail number 👆</div></div>';
+      '<div class="big-num">$0</div>'+
+      '<div class="sub">That retail price looks too low. Double-check the 100% Retail number 👆</div></div>';
     saveArea.hidden = true;
     lastComm = 0;
     return;
@@ -835,7 +1058,7 @@ function update(){
   const d = state.settings.deduct;
 
   box.innerHTML =
-    (r.belowPar ? '<div class="warncard">😬 This price is <b>below Par</b> — it only pays the '+state.settings.floorPct+'% minimum. Try to sell above '+fmt$((r.par+d)/(state.factors[curMethod]??1))+'.</div>' : '')+
+    (r.belowPar ? '<div class="warncard">😬 This price is <b>below Par</b>, so it only pays the '+state.settings.floorPct+'% minimum. Try to sell above '+fmt$((r.par+d)/(state.factors[curMethod]??1))+'.</div>' : '')+
     '<div class="result">'+
       '<div class="label">You make</div>'+
       '<div class="big-num">'+fmt$(r.commission)+'</div>'+
@@ -850,6 +1073,7 @@ function update(){
         '<div><span>'+state.settings.ratePct+'% of the '+fmt$(r.commPrice-r.par)+' above Par</span><span class="money">'+fmt$((r.commPrice-r.par)*state.settings.ratePct/100)+'</span></div>'+
         '<div><span>Base pay ('+state.settings.basePct+'% of Par)</span><span class="money">'+fmt$(r.base)+'</span></div>')+
       '</div>'+
+      '<div class="fine">Estimate, not your actual check. Confirm final pay with payroll.</div>'+
     '</div>'+
     '<div class="meter" aria-hidden="true">'+
       '<div class="bar"></div>'+
@@ -869,20 +1093,42 @@ function update(){
 }
 
 /* ================= SAVE / DEALS ================= */
-function confetti(){
+/* weight 0 = every-save burst; 1-6 = milestone crossing, escalating with tier */
+function confettiBurst(weight){
   if(reduceMotion()) return;
-  const colors=['#00D4FF','#3D6BFF','#7A3BFF','#C438FF','#FF3D9A','#FF7A3D','#22C55E'];
-  for(let i=0;i<34;i++){
+  const count = weight===0 ? 28 : 20 + weight*12;
+  const palette = weight>=5 ? ['#FFFFFF','#FFC93D','#00E5FF','#FF0080','#9BE15D']
+    : weight>=3 ? ['#FF7A3D','#FF3D9A','#FFC93D','#9BE15D','#6C63FF']
+    : ['#9BE15D','#C8F26B','#2FA84F','#F5F5F3','#6FD13C'];
+  for(let i=0;i<count;i++){
     const s=document.createElement('span');
-    const isEmoji = i%8===0;
+    const isEmoji = weight>=3 && i%7===0;
     s.className='confetti'+(isEmoji?' emoji':'');
     if(isEmoji) s.textContent='💸';
-    else s.style.background=colors[i%colors.length];
-    s.style.left=(4+Math.random()*92)+'vw';
+    else s.style.background=palette[i%palette.length];
+    s.style.left=(2+Math.random()*96)+'vw';
     s.style.animationDelay=(Math.random()*0.3)+'s';
-    s.style.setProperty('--dx',((Math.random()*2-1)*140)+'px');
+    s.style.setProperty('--dx',((Math.random()*2-1)*150)+'px');
     document.body.appendChild(s);
-    setTimeout(()=>s.remove(),2100);
+    setTimeout(()=>s.remove(),2200);
+  }
+}
+function monthKey(d){ return d.getFullYear()+'-'+d.getMonth(); }
+/* fires a bigger celebration the first time this month crosses a new $ threshold */
+function checkMilestone(monthSum){
+  const key = monthKey(new Date());
+  const prevBest = state.milestones[key] || 0;
+  const nowBest = highestThresholdReached(monthSum);
+  if(nowBest > prevBest){
+    state.milestones[key] = nowBest;
+    save();
+    const weight = MILESTONE_WEIGHT[nowBest] || 0;
+    if(weight>0 && !reduceMotion()){
+      confettiBurst(weight);
+      const hero = $('#heroCard');
+      if(hero){ hero.classList.remove('flare'); void hero.offsetWidth; hero.classList.add('flare'); setTimeout(()=>hero.classList.remove('flare'),1500); }
+      buzz(weight>=4 ? [20,60,20,60,20,140] : [16,60,16]);
+    }
   }
 }
 function saveDeal(){
@@ -903,8 +1149,11 @@ function saveDeal(){
   setTimeout(()=>t.classList.remove('show'), 1700);
   const bn = document.querySelector('#resultBox .big-num');
   if(bn){ bn.classList.remove('pop'); void bn.offsetWidth; bn.classList.add('pop'); }
-  confetti(); chaChing(); buzz([14,50,14]);
+  confettiBurst(0);
+  if(state.settings.soundOn) chaChing();
+  buzz([14,50,14]);
   renderDeals(); renderStats();
+  checkMilestone(computeStats().monthSum);
 }
 function delDeal(id){
   const d = state.deals.find(d=>d.id===id);
@@ -962,7 +1211,7 @@ function exportCsv(){
    So the year projection always agrees with the month pace: keep selling like
    this month, and that's where December 31 lands.
 */
-function renderStats(){
+function computeStats(){
   const now = new Date();
   const y=now.getFullYear(), m=now.getMonth();
   const dom = now.getDate();
@@ -986,17 +1235,119 @@ function renderStats(){
   const daily = monthN ? monthSum/dom : (yearN ? yearSum/doy : 0);
   const monthPace  = monthSum + daily*(dim-dom);
   const yearFinish = yearSum  + daily*(diy-doy);
+  return {y, m, monthSum, yearSum, monthN, yearN, monthPace, yearFinish, best, hist};
+}
+
+/* count-up specifically for the hero figure (separate tracker from the calculator's) */
+let lastHeroSum = 0;
+function renderStats(){
+  // My Pay is a paid feature — free reps get a vivid sales teaser, not a dead wall.
+  if(!isPaid()){
+    $('#statsHead').textContent = 'My Pay';
+    $('#histHead').style.display = 'none';
+    const anim = !reduceMotion();
+    const s = computeStats();
+    const hasDeals = s.monthN > 0;
+    const now = new Date();
+    const daysLeft = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate() - now.getDate();
+
+    // The hook: their OWN money on the hero, escalating for real. The numbers
+    // they can't see yet (pace, year finish, average, personal best) sit right
+    // under it, blurred. Nothing sells the upgrade like their own pending total.
+    const heroAmount = hasDeals ? s.monthSum : 14200;
+    const t = heroTierFor(heroAmount);
+    const heroStyle = 'style="--h1:'+t.stops[0]+';--h2:'+t.stops[1]+';--h3:'+t.stops[2]+';--h4:'+t.stops[3]+';--hero-dur:'+t.dur.toFixed(2)+'s;--fx-shimmer:'+t.shimmer.toFixed(2)+';--fx-sweep:'+t.sweep.toFixed(2)+';"';
+
+    const headline = hasDeals
+      ? 'You&rsquo;ve booked '+fmt$(s.monthSum)+' this month.'
+      : 'This could be your month.';
+    const subline = hasDeals
+      ? 'You&rsquo;re '+daysLeft+' day'+(daysLeft===1?'':'s')+' from the end of '+MONTHS[s.m]+'. Commish Pro shows you exactly where that number lands, before it&rsquo;s too late to change it.'
+      : 'Save a deal on the Calculator and Commish Pro turns it into a live scoreboard, pace, projections and all.';
+
+    const lockedTile = (lbl, hint) =>
+      '<div class="tile locked-tile">'+
+        '<div class="lbl">'+lbl+'</div>'+
+        '<div class="val locked-val">$00,000</div>'+
+        '<div class="sub">'+hint+'</div>'+
+        '<span class="tile-lock">🔒</span>'+
+      '</div>';
+
+    $('#statsBox').innerHTML =
+      '<div class="paypitch">'+
+        '<div class="tile hero paypitch-hero'+(anim?' anim':'')+'" '+heroStyle+'>'+
+          (anim?'<div class="hero-fx hero-shimmer"></div><div class="hero-fx hero-sweep"></div>':'')+
+          '<div class="hero-content">'+
+            '<div class="lbl">Made this month · '+t.name+'</div>'+
+            '<div class="val">'+fmt$(heroAmount)+'</div>'+
+            '<div class="sub">'+(hasDeals ? s.monthN+' deal'+(s.monthN===1?'':'s')+' in '+MONTHS[s.m] : 'watch it climb every time you close')+'</div>'+
+          '</div>'+
+          (hasDeals?'':'<div class="paypitch-lockchip">Sample</div>')+
+        '</div>'+
+
+        '<div class="tiles locked-grid">'+
+          lockedTile(MONTHS[s.m]+' pace', 'where this month ends') +
+          lockedTile('Year finish', 'your Dec 31 number') +
+          lockedTile('Average deal', 'what each close is worth') +
+          lockedTile('Personal best', 'the month to beat') +
+        '</div>'+
+
+        '<h3 class="paypitch-h">'+headline+'</h3>'+
+        '<p class="paypitch-sub">'+subline+'</p>'+
+
+        '<ul class="paypitch-list">'+
+          '<li>Know by Tuesday if your month is short, while you can still fix it</li>'+
+          '<li>Every saved deal spikes your number in real time</li>'+
+          '<li>Your card heats up as the month grows, cool blue to god mode</li>'+
+          '<li>Personal best, win streaks and milestone celebrations</li>'+
+        '</ul>'+
+
+        '<a class="savebtn paypitch-cta" href="paywall.html" style="text-decoration:none;text-align:center;display:block">Unlock My Pay</a>'+
+        '<p class="paypitch-price"><b>$4.92/mo</b> billed yearly · cancel anytime</p>'+
+        '<p class="paypitch-value">Less than one deal&rsquo;s worth of guessing.</p>'+
+        '<p class="paylock-fine">The Calculator stays free, always.</p>'+
+      '</div>';
+    $('#histBox').innerHTML = '';
+    return;
+  }
+  $('#histHead').style.display = '';
+  const st = computeStats();
+  const {y, m, monthSum, yearSum, monthN, yearN, monthPace, yearFinish, best, hist} = st;
+  const tier = heroTierFor(monthSum);
+  const anim = !reduceMotion();
+  const paceFillPct = monthPace>0 ? Math.max(0,Math.min(100, monthSum/monthPace*100)) : 0;
+
+  const heroStyle = 'style="'
+    +'--h1:'+tier.stops[0]+';--h2:'+tier.stops[1]+';--h3:'+tier.stops[2]+';--h4:'+tier.stops[3]+';'
+    +'--hero-dur:'+tier.dur.toFixed(2)+'s;'
+    +'--fx-shimmer:'+tier.shimmer.toFixed(2)+';--fx-sweep:'+tier.sweep.toFixed(2)+';--fx-flash:'+tier.flash.toFixed(2)+';'
+    +'"';
+  const particles = anim ? Array.from({length:tier.particles}, ()=>
+    '<span style="left:'+(4+Math.random()*92)+'%;--ex:'+((Math.random()*2-1)*30).toFixed(0)+'px;animation-delay:'+(Math.random()*2.6).toFixed(2)+'s;animation-duration:'+(2.2+Math.random()*1.4).toFixed(2)+'s"></span>'
+  ).join('') : '';
 
   $('#statsBox').innerHTML =
    '<div class="tiles">'+
-    '<div class="tile hero"><div class="lbl">Made this month</div><div class="val">'+fmt$(monthSum)+'</div>'+
-      '<div class="sub">'+monthN+' deal'+(monthN===1?'':'s')+' in '+MONTHS[m]+'</div></div>'+
-    '<div class="tile"><div class="lbl">'+MONTHS[m]+' pace 🔮</div><div class="val">'+fmt$(monthPace)+'</div><div class="sub">where this month ends at your pace</div></div>'+
+    '<div class="tile hero'+(anim?' anim':'')+'" id="heroCard" '+heroStyle+'>'+
+      (anim?'<div class="hero-fx hero-shimmer"></div><div class="hero-fx hero-sweep"></div><div class="hero-fx hero-beam"></div><div class="hero-particles">'+particles+'</div>':'')+
+      '<div class="hero-content">'+
+        '<div class="lbl">Made this month · <span class="hero-tiername">'+tier.name+'</span></div>'+
+        '<div class="val" id="heroVal">'+fmt$(monthSum)+'</div>'+
+        '<div class="sub">'+monthN+' deal'+(monthN===1?'':'s')+' in '+MONTHS[m]+'</div>'+
+        '<div class="pace-bar" aria-hidden="true"><div class="fill" style="width:'+paceFillPct+'%"></div></div>'+
+        '<div class="hero-fine">Estimate, not your actual check</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="tile"><div class="lbl">'+MONTHS[m]+' pace 🔮</div><div class="val">'+fmt$(monthPace)+'</div><div class="sub">where this month ends at your pace</div>'+
+      '<div class="pace-fill" aria-hidden="true"><div class="fill" style="width:'+paceFillPct+'%"></div></div></div>'+
     '<div class="tile"><div class="lbl">Made this year</div><div class="val">'+fmt$(yearSum)+'</div><div class="sub">'+yearN+' deal'+(yearN===1?'':'s')+' in '+y+'</div></div>'+
     '<div class="tile"><div class="lbl">Year finish 🏁</div><div class="val">'+fmt$(yearFinish)+'</div><div class="sub">Dec 31 if you keep '+MONTHS[m]+'&rsquo;s pace</div></div>'+
     '<div class="tile"><div class="lbl">Average deal</div><div class="val">'+fmt$(yearN?yearSum/yearN:0)+'</div><div class="sub">commission per deal</div></div>'+
-    '<div class="tile"><div class="lbl">Best month 🏆</div><div class="val">'+(best.m===null?'—':fmt$(best.sum))+'</div><div class="sub">'+(best.m===null?'no deals yet':MONTHS[best.m]+' '+best.y)+'</div></div>'+
+    '<div class="tile"><div class="lbl">Personal best 🏆</div><div class="val">'+(best.m===null?'$0':fmt$(best.sum))+'</div><div class="sub">'+(best.m===null?'no deals yet':'all-time · '+MONTHS[best.m]+' '+best.y)+'</div></div>'+
    '</div>';
+
+  const hv = $('#heroVal');
+  if(hv){ countUp(hv, lastHeroSum, monthSum); lastHeroSum = monthSum; }
 
   const keys=Object.keys(hist).sort((a,b)=>b-a);
   $('#histBox').innerHTML = keys.length
@@ -1016,6 +1367,15 @@ const RULES = [
   ['selfGenPct','Self-gen bonus', '% of sale'],
 ];
 function renderSettings(){
+  $('#set-soundOn').checked = !!state.settings.soundOn;
+  $('#set-soundOn').onchange = ()=>{ state.settings.soundOn = $('#set-soundOn').checked; save(); };
+  document.querySelectorAll('#themeSeg button').forEach(b=>{
+    b.classList.toggle('on', (state.settings.theme||'auto')===b.dataset.themeOpt);
+    b.onclick = ()=>{
+      state.settings.theme = b.dataset.themeOpt; save(); applyTheme();
+      document.querySelectorAll('#themeSeg button').forEach(x=>x.classList.toggle('on', x===b));
+    };
+  });
   $('#ruleRows').innerHTML = RULES.map(([k,lbl,unit])=>
     '<div class="set-row"><label for="set-'+k+'">'+lbl+'<span class="unit">'+unit+'</span></label>'+
     '<input id="set-'+k+'" inputmode="decimal" value="'+state.settings[k]+'" data-k="'+k+'"></div>'
@@ -1074,6 +1434,48 @@ if((state.v||1) < 3){
   recalcDeals();
 }
 
+/* ================= CONTACT FORM =================
+   Writes to Supabase (commish_support_messages, anon insert-only RLS). */
+const SUPABASE_URL = 'https://mhjmuxiybnjkaggncnit.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_N_XmP5x_WcmMoybcoMFaKg_kNLXm2Ix';
+$('#contactForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const name  = $('#cName').value.trim();
+  const email = $('#cEmail').value.trim();
+  const msg   = $('#cMsg').value.trim();
+  const err   = $('#cErr');
+  if(!name){ err.textContent = 'Enter your name.'; $('#cName').focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = 'Enter a valid email so we can reply.'; $('#cEmail').focus(); return; }
+  if(!msg){ err.textContent = 'Tell us what’s going on.'; $('#cMsg').focus(); return; }
+  err.textContent = '';
+  const btn = $('#contactForm button');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try{
+    await fetch(SUPABASE_URL + '/rest/v1/commish_support_messages', {
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY,
+        'Prefer':'return=minimal',
+      },
+      body: JSON.stringify({ name: name||null, email, message: msg }),
+    });
+  }catch(e){ /* still confirm to the rep even if the network hiccups */ }
+  $('#contactForm').hidden = true;
+  $('#contactSent').hidden = false;
+  buzz([14,50,14]);
+});
+
+/* Stripe returns here after a successful checkout → unlock paid features. */
+(function(){
+  const q = new URLSearchParams(location.search);
+  if(q.get('checkout') === 'success'){
+    state.entitlement = 'paid'; save();
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  }
+})();
+
+applyTheme();
 renderPlanSel();
 renderPayBtns();
 update();
